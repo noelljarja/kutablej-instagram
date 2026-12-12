@@ -19,7 +19,7 @@ from pathlib import Path
 
 
 def publish_files(files: list[Path], run_id: str) -> dict[str, str]:
-    mode = os.environ.get("IMAGE_HOST", "ftp").lower()
+    mode = (os.environ.get("IMAGE_HOST") or "github").lower()
     if mode == "ftp":
         return _ftp(files, run_id)
     if mode == "github":
@@ -30,7 +30,10 @@ def publish_files(files: list[Path], run_id: str) -> dict[str, str]:
 def _ftp(files: list[Path], run_id: str) -> dict[str, str]:
     host = os.environ["FTP_HOST"]
     base_dir = os.environ.get("FTP_DIR", "public_html/ig").strip("/")
-    base_url = os.environ["PUBLIC_BASE_URL"].rstrip("/")
+    base_url = os.environ.get("PUBLIC_BASE_URL", "").rstrip("/")
+    if not base_url.startswith("http"):
+        raise RuntimeError("IMAGE_HOST=ftp needs the PUBLIC_BASE_URL variable, e.g. https://kutablej.com/ig "
+                           "(an address that serves the uploaded folder). Or use IMAGE_HOST=github.")
     ftp = ftplib.FTP_TLS(host, timeout=60)
     ftp.login(os.environ["FTP_USER"], os.environ["FTP_PASSWORD"])
     ftp.prot_p()

@@ -26,14 +26,37 @@ def _base() -> str:
     return f"https://{host}/{os.environ.get('IG_API_VERSION', 'v25.0')}"
 
 
+def _token() -> str:
+    # Tolerate copy-paste debris: spaces, newlines, quotes, a "Bearer " prefix.
+    return os.environ["IG_ACCESS_TOKEN"].strip().strip('"\'').removeprefix("Bearer ").strip()
+
+
+def _hint(message: str) -> str:
+    if "access token" not in message.lower():
+        return ""
+    t, host = _token(), os.environ.get("IG_API_HOST", "graph.instagram.com")
+    kind = ("an Instagram Login token (starts with IG)" if t.startswith("IG") else
+            "a Facebook token (starts with EAA)" if t.startswith("EAA") else
+            f"not a recognised token (starts with {t[:3]!r}, {len(t)} characters)")
+    tip = ""
+    if t.startswith("EAA") and host == "graph.instagram.com":
+        tip = " Facebook tokens need the IG_API_HOST variable set to graph.facebook.com."
+    elif t.startswith("IG") and host != "graph.instagram.com":
+        tip = " Instagram Login tokens need IG_API_HOST=graph.instagram.com."
+    elif not t.startswith(("IG", "EAA")):
+        tip = " Copy the whole token again from the Meta app (API setup with Instagram login > Generate token)."
+    return f" [The IG_ACCESS_TOKEN secret looks like {kind}; host is {host}.{tip}]"
+
+
 def _call(method: str, path: str, **params) -> dict:
-    params["access_token"] = os.environ["IG_ACCESS_TOKEN"]
+    params["access_token"] = _token()
     r = requests.request(method, f"{_base()}/{path}", data=params if method == "POST" else None,
                          params=params if method == "GET" else None, timeout=60)
     data = r.json() if r.content else {}
     if r.status_code >= 400 or "error" in data:
         err = data.get("error", {})
-        raise InstagramError(f"{method} {path} -> {r.status_code}: {err.get('message', r.text)}")
+        msg = err.get("message", r.text)
+        raise InstagramError(f"{method} {path} -> {r.status_code}: {msg}{_hint(msg)}")
     return data
 
 
@@ -67,7 +90,7 @@ def post_story(image_url: str) -> str:
 def refresh_token() -> str:
     """Extend a long-lived Instagram Login token by another 60 days; returns the new token."""
     r = requests.get("https://graph.instagram.com/refresh_access_token",
-                     params={"grant_type": "ig_refresh_token", "access_token": os.environ["IG_ACCESS_TOKEN"]},
+                     params={"grant_type": "ig_refresh_token", "access_token": _token()},
                      timeout=60)
     data = r.json()
     if "access_token" not in data:

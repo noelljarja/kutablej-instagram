@@ -38,12 +38,10 @@ examples/                   sample output
 > Connecting through a Facebook Page instead? Also fine: set the repository variable `IG_API_HOST=graph.facebook.com` and use a Page-linked token. The auto-refresh workflow only applies to Instagram Login tokens.
 
 ### 3. Image hosting
-Instagram downloads the image from a public URL. Choose one:
+Instagram downloads each image from a public URL.
 
-- **`ftp` (recommended)**: upload to your own hosting, so images are served from your domain. On Hostinger: hPanel → Files → FTP Accounts gives you host, user and password. Create `public_html/ig`.
-  - `PUBLIC_BASE_URL` must be an address that serves that folder **right now**. Before the domain move that is the preview address (e.g. `https://surreal-floralwhite-woodcock-66.hostingersite.com/ig`); after the move, change the variable to `https://kutablej.com/ig`. It's one repository variable and no code changes.
-  - Check it once: upload any image to `public_html/ig/` and open its address in a browser. If the site is a Node.js app on Hostinger, static files may not be served from `public_html`; in that case use the `github` option or a subdomain such as `img.kutablej.com`.
-- **`github`**: if this repository is **public**, the images are committed and served from raw.githubusercontent.com. No extra accounts, but the images live in git (old ones are pruned after 14 days).
+- **`github` (default)**: the images are committed to this repository and served from raw.githubusercontent.com. This needs the repository to be **public** (it is), and needs no extra setup. Images older than 14 days are pruned.
+- **`ftp`**: uploads to your web hosting instead. This only works if that hosting serves the folder as plain files. The kutablej.com site is a Node.js app on Hostinger and does **not** serve `public_html/ig` (it returns the site's HTML page), so don't use this unless you set up a subdomain for static files. If you do, set the variables `IMAGE_HOST=ftp` and `PUBLIC_BASE_URL`, plus the `FTP_*` secrets.
 
 ### 4. Put it on GitHub
 Create a repository, push this folder, then in *Settings → Secrets and variables → Actions* add:
@@ -53,12 +51,12 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 | `GEMINI_API_KEY` | free, from aistudio.google.com → *Get API key* |
 | `IG_ACCESS_TOKEN` | from step 2 |
 | `IG_USER_ID` | from step 2 |
-| `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` | only for `ftp` hosting |
+| `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` | only for `ftp` hosting (not needed by default) |
 | `GH_ADMIN_TOKEN` | fine-grained PAT for this repo with *Secrets: read & write*; lets the refresh workflow save the renewed Instagram token |
 
 | Variables | |
 |---|---|
-| `IMAGE_HOST` | `ftp` or `github` |
+| `IMAGE_HOST` | leave unset (defaults to `github`); `ftp` only with a static-file host |
 | `PUBLIC_BASE_URL` | e.g. `https://kutablej.com/ig` (ftp only) |
 | `FTP_DIR` | e.g. `public_html/ig` (ftp only, default shown) |
 
