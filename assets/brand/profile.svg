@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="t">
+  <title id="t">Ku ta blej?</title>
+  <rect width="128" height="128" fill="#ECF1F6" />
+  <g fill="#161414">
+    <rect x="31.147" y="34.987" width="8.533" height="58.027" />
+    <rect x="44.8" y="34.987" width="4.267" height="58.027" />
+    <rect x="54.187" y="34.987" width="11.947" height="58.027" />
+    <rect x="71.253" y="34.987" width="4.267" height="58.027" />
+    <rect x="80.64" y="34.987" width="4.267" height="58.027" />
+  </g>
+  <rect x="90.027" y="34.987" width="6.827" height="58.027" fill="#FE6337" />
+  <rect x="24.32" y="58.88" width="79.36" height="10.24" rx="5.12" fill="#FE6337" fill-opacity=".25" />
+  <rect x="24.32" y="62.293" width="79.36" height="3.413" rx="1.707" fill="#FE6337" />
+</svg>

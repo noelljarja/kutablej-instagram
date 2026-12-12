@@ -26,7 +26,8 @@ examples/                   sample output
 ### 1. Instagram account
 1. Create the account (e.g. `@kutablej`) in the Instagram app.
 2. Switch it to a **Business account** (Settings → Account type and tools → Switch to professional → *Business*, category "Shopping & retail"). It must be Business, not Creator: the API only publishes stories to Business accounts.
-3. Put `https://kutablej.com` in the bio link. Bio suggestion: *Kërko produkte në të gjitha dyqanet online shqiptare 🔎 Gjej produktin, krahaso çmimet, bli direkt te dyqani.*
+3. Profile picture: upload `assets/brand/profile-dark.png` (the site's barcode logo; also `profile-light.png`, `profile-orange.png` and `profile.svg`; regenerate with `python tools/make_profile_icon.py`).
+4. Put `https://kutablej.com` in the bio link. Bio suggestion: *Kërko produkte në të gjitha dyqanet online shqiptare 🔎 Gjej produktin, krahaso çmimet, bli direkt te dyqani.*
 
 ### 2. Instagram API access (Meta developer app)
 1. At developers.facebook.com create an app → use case **"Manage messaging & content on Instagram"** (this is the *Instagram API with Instagram Login*; no Facebook Page needed).
