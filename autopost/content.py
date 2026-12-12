@@ -16,7 +16,7 @@ SCHEMA = {
         "headline_sq": {"type": "string", "description": "Albanian headline for the image, max 7 words"},
         "headline_en": {"type": "string", "description": "English version of the headline, max 7 words"},
         "subline_sq": {"type": "string", "description": "Albanian supporting line for the image, max 12 words"},
-        "search_query": {"type": "string", "description": "What a person would type in the search bar for this post, 1-4 words, Albanian, lowercase"},
+        "search_query": {"type": "string", "description": "A real product search a shopper would type, shown in the search bar on the image: a concrete product, brand or model, 1-4 words, lowercase, e.g. 'fshesë me korrent', 'iphone 15', 'atlete nike', 'karrige zyre'. Pick one that fits the post (for a category post, a typical product from that category; for a deal, the product). Never a phrase about the site itself such as 'krahaso dyqanet' or 'kërko produkte'."},
         "caption": {"type": "string", "description": "Full Instagram caption: Albanian first, blank line, English. Ends with a call to action pointing to the link in bio. No hashtags here."},
         "hashtags": {"type": "array", "items": {"type": "string"}, "description": "2-4 extra hashtags most relevant to this post, each starting with #"},
         "story_headline_sq": {"type": "string", "description": "Very short Albanian story text, max 5 words"},
