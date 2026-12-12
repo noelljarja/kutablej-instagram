@@ -37,9 +37,9 @@ jobs:
       FTP_DIR: ${{ vars.FTP_DIR || 'public_html/ig' }}
       PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -48,10 +48,13 @@ jobs:
 
       - name: Generate copy and images
         id: gen
-        run: echo "run_id=$(python -m autopost.main generate | tail -n 1)" >> "$GITHUB_OUTPUT"
+        shell: bash  # -eo pipefail: a failed generation fails the step
+        run: |
+          id=$(python -m autopost.main generate | tail -n 1)
+          echo "run_id=$id" >> "$GITHUB_OUTPUT"
 
       - name: Keep a copy of the post as a build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: post-${{ steps.gen.outputs.run_id }}
           path: posts/${{ steps.gen.outputs.run_id }}

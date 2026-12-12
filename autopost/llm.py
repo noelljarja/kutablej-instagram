@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 
 
 def complete_json(cfg: dict, system: str, user: str, schema: dict) -> dict:
@@ -59,29 +60,37 @@ def _gemini(llm: dict, system: str, user: str, schema: dict) -> dict:
         response_json_schema=_strip_unsupported(schema),
         temperature=1.0,
     )
-    first = llm.get("gemini_model", "gemini-flash-latest")
-    candidates, tried, last_err = [first], set(), None
-    while candidates:
-        model = candidates.pop(0)
-        if model in tried:
-            continue
-        tried.add(model)
-        try:
-            response = client.models.generate_content(model=model, contents=user, config=config)
-            if not response.text:
-                raise RuntimeError(f"Gemini ({model}) returned no text: {response.prompt_feedback}")
-            print(f"LLM: gemini {model}", file=sys.stderr)
-            return json.loads(response.text)
-        except errors.ClientError as e:
-            # 404 = model retired/unknown, 429 = quota (e.g. no free tier on this model),
-            # 400 = feature not supported by this model. Try another Flash model.
-            last_err = e
-            print(f"Gemini model {model} failed ({e.code}): {str(e)[:200]}", file=sys.stderr)
-            if e.code not in (400, 403, 404, 429):
-                raise
-            if len(tried) == 1:
-                candidates += _flash_models(client)
-    raise RuntimeError(f"No Gemini model worked (tried {sorted(tried)}): {last_err}")
+    configured = llm.get("gemini_model", "auto")
+    models = list(dict.fromkeys(
+        ([configured] if configured and configured != "auto" else []) + _flash_models(client)))
+    if not models:
+        raise RuntimeError("This GEMINI_API_KEY can't use any Gemini Flash model.")
+    print(f"Gemini models to try: {models}", file=sys.stderr)
+
+    last_err = None
+    for attempt in (1, 2):
+        if attempt == 2:
+            print("Every Gemini model failed; waiting 60 s and trying once more.", file=sys.stderr)
+            time.sleep(60)
+        for model in models:
+            print(f"Trying gemini model {model}", file=sys.stderr)
+            try:
+                response = client.models.generate_content(model=model, contents=user, config=config)
+                if not response.text:
+                    raise RuntimeError(f"Gemini ({model}) returned no text: {response.prompt_feedback}")
+                print(f"LLM: gemini {model}", file=sys.stderr)
+                return json.loads(response.text)
+            except errors.APIError as e:
+                # 404 retired/unknown model, 429 no (free) quota on this model, 400 unsupported
+                # feature, 5xx overloaded: all worth trying another model. Bad key: stop.
+                last_err = e
+                print(f"  failed ({e.code}): {str(e)[:200]}", file=sys.stderr)
+                if e.code in (401, 403) or "API_KEY_INVALID" in str(e) or "API key not valid" in str(e):
+                    raise RuntimeError(f"Gemini rejected the API key; check the GEMINI_API_KEY secret. ({e})")
+            except (RuntimeError, json.JSONDecodeError) as e:
+                last_err = e
+                print(f"  unusable answer: {str(e)[:200]}", file=sys.stderr)
+    raise RuntimeError(f"No Gemini model worked (tried {models}): {last_err}")
 
 
 # ---------------------------------------------------------------- Claude

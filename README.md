@@ -83,7 +83,7 @@ python -m autopost.main publish <run_id>      # needs the IG_* and hosting env v
 ```
 
 ## Good to know
-- **AI provider:** Gemini's free tier costs nothing and easily covers 4 requests a day. Google may use free-tier prompts and answers to improve its products. That's fine for public marketing posts, but don't put private data in `config.yaml`. To switch to Claude later, set `llm.provider: claude` and add the `ANTHROPIC_API_KEY` secret. The model is picked automatically: `gemini-flash-latest` first, then any other Flash model your key can use, preferring stable ones.
+- **AI provider:** Gemini's free tier costs nothing and easily covers 4 requests a day. Google may use free-tier prompts and answers to improve its products. That's fine for public marketing posts, but don't put private data in `config.yaml`. To switch to Claude later, set `llm.provider: claude` and add the `ANTHROPIC_API_KEY` secret. The model is picked automatically from the Flash models your key can use, stable ones first. If one is busy (503), retired (404) or has no free quota (429), the bot tries the next one, and after a full round it waits a minute and tries once more.
 - **Instagram limits:** the API allows 100 published posts per 24 hours; this uses 8 (4 posts + 4 stories).
 - **Stories posted via the API cannot carry link stickers.** The story shows the URL and handle as text. For clickable story links, add a sticker by hand now and then, or save a "Shop" highlight.
 - **Deals go stale.** A deal post quotes the price at the moment it was made and always says prices can change. Stories vanish after 24 hours, but feed posts stay, so treat deal posts as a snapshot.
