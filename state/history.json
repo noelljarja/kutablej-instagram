@@ -52,5 +52,42 @@
       "feed: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token",
       "story: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token"
     ]
+  },
+  {
+    "run_id": "2026-12-12-1933",
+    "status": "partial",
+    "layout": "deal",
+    "theme": "deal_spotlight",
+    "headline_sq": "Ndriçues SIMZA me 53% ulje",
+    "headline_en": "SIMZA lighting at 53% off",
+    "subline_sq": "Nga 17 990 Lekë në 8490 Lekë te NOVA HOME.",
+    "search_query": "ndricues simza",
+    "caption": "Ndricues SIMZA Pink Grey gjendet me 53% ulje te NOVA HOME: nga 17 990 Lekë në vetëm 8490 Lekë. 💡\n\nNë Ku ta blej? mund të kërkosh dhe krahasosh çmime nga mbi 157 dyqane online shqiptare në një vend të vetëm. Gjej çmimin e duhur dhe bli direkt te dyqani.\n\nÇmimet mund të ndryshojnë. Shiko ofertën përmes linkut në bio te kutablej.com!\n\nNdricues SIMZA Pink Grey is currently 53% off at NOVA HOME: from 17 990 Lekë down to 8490 Lekë.\n\nAt Ku ta blej? you can search and compare products across 157+ online shops in one place. Find the best option and purchase directly from the seller.\n\nPrices may change. Check it out via the link in bio at kutablej.com!",
+    "hashtags": [
+      "#zbritje",
+      "#oferta",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Ndriçues me 53% ulje",
+    "story_cta": "Shihe te kutablej.com",
+    "stats": {
+      "products": "279 432",
+      "shops": "157"
+    },
+    "deal": {
+      "name": "Ndricues SIMZA Pink Grey",
+      "price": "8490 Lekë",
+      "old_price": "17 990 Lekë",
+      "discount": 53,
+      "shop": "NOVA HOME",
+      "image_url": "https://cdn.shopify.com/s/files/1/0661/0013/4122/products/FL-18038-new-Recovered.png?v=1742227509"
+    },
+    "feed_id": null,
+    "story_id": null,
+    "errors": [
+      "feed: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token [The IG_ACCESS_TOKEN secret looks like a Facebook token (starts with EAA); host is graph.instagram.com. Facebook tokens need the IG_API_HOST variable set to graph.facebook.com.]",
+      "story: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token [The IG_ACCESS_TOKEN secret looks like a Facebook token (starts with EAA); host is graph.instagram.com. Facebook tokens need the IG_API_HOST variable set to graph.facebook.com.]"
+    ]
   }
 ]
