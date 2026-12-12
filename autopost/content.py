@@ -1,4 +1,4 @@
-"""Generate the copy for one Instagram post + story with Claude."""
+"""Generate the copy for one Instagram post + story with a language model (Gemini or Claude)."""
 from __future__ import annotations
 
 import json
@@ -7,8 +7,7 @@ from dataclasses import dataclass, asdict, field
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-import anthropic
-
+from . import llm
 from .site import SiteData, Deal
 
 SCHEMA = {
@@ -124,23 +123,7 @@ def generate(cfg: dict, history: list[dict], site: SiteData, now: datetime | Non
         "Write one feed post and one matching story."
     )
 
-    client = anthropic.Anthropic()
-    response = client.beta.messages.create(
-        model=cfg.get("model", "claude-opus-5-5"),
-        max_tokens=16000,
-        system=system,
-        messages=[{"role": "user", "content": user}],
-        output_config={"effort": cfg.get("effort", "medium"),
-                       "format": {"type": "json_schema", "schema": SCHEMA}},
-        # If the main model declines, the API retries on a fallback model in the same call.
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-    )
-    if response.stop_reason == "refusal":
-        raise RuntimeError(f"Claude declined to write this post: {response.stop_details}")
-    if response.stop_reason == "max_tokens":
-        raise RuntimeError("Claude's answer was cut off (max_tokens)")
-    data = json.loads(next(blk.text for blk in response.content if blk.type == "text"))
+    data = llm.complete_json(cfg, system, user, SCHEMA)
     return PostContent(theme=theme["id"], stats=stats, deal=deal.to_dict() if deal else None, **data)
 
 
