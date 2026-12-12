@@ -36,9 +36,9 @@ Meta's app dashboard offers **API setup with Unified login** and **API setup wit
 1. At developers.facebook.com create an app for managing content on Instagram, and choose **API setup with Unified login**.
 2. Connect the kutablej Instagram account (a Meta business portfolio is needed, no Facebook Page) and generate a token with the `instagram_basic` and `instagram_content_publish` permissions. Choose a token without an expiry date if offered (a business "system user" token).
 3. Note the **Instagram account ID** shown for kutablej.
-4. In GitHub add the secrets `IG_ACCESS_TOKEN` (starts with `EAA`) and `IG_USER_ID`, and the **variable** `IG_API_HOST` = `graph.facebook.com`.
+4. In GitHub add the secrets `IG_ACCESS_TOKEN` (starts with `EAA`) and `IG_USER_ID`. The bot sees that it's a Facebook-style token and uses `graph.facebook.com` by itself.
 
-If you instead get a token starting with `IG` ("Instagram login"), leave `IG_API_HOST` unset. Those tokens last 60 days, and the refresh workflow renews them (needs `GH_ADMIN_TOKEN`).
+If you instead get a token starting with `IG` ("Instagram login"), the bot uses `graph.instagram.com` by itself. Those tokens last 60 days, and the refresh workflow renews them (needs `GH_ADMIN_TOKEN`).
 
 Each real run first runs **Check Instagram connection**, which prints `Instagram connection OK: @kutablej` or explains what's wrong with the token, before anything is posted.
 
@@ -61,7 +61,7 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 
 | Variables | |
 |---|---|
-| `IG_API_HOST` | `graph.facebook.com` for Unified/Facebook login tokens (`EAA…`); unset for `IG…` tokens |
+| `IG_API_HOST` | optional; normally leave unset (chosen from the token: `EAA…` → graph.facebook.com, `IG…` → graph.instagram.com) |
 | `IMAGE_HOST` | leave unset (defaults to `github`); `ftp` only with a static-file host |
 | `PUBLIC_BASE_URL` | e.g. `https://kutablej.com/ig` (ftp only) |
 | `FTP_DIR` | e.g. `public_html/ig` (ftp only, default shown) |

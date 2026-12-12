@@ -5,8 +5,9 @@ Requires an Instagram Business account (stories cannot be published to Creator a
 Env vars:
   IG_ACCESS_TOKEN   access token with content-publish permission
   IG_USER_ID        the Instagram professional account ID
-  IG_API_HOST       graph.instagram.com for "Instagram Login" tokens (start with IG, the default),
-                    graph.facebook.com for "Unified login" / "Facebook login" tokens (start with EAA)
+  IG_API_HOST       optional override. By default the host follows the token:
+                    EAA... (Unified/Facebook login) -> graph.facebook.com,
+                    IG...  (Instagram Login)        -> graph.instagram.com
   IG_API_VERSION    default v25.0
 """
 from __future__ import annotations
@@ -21,8 +22,15 @@ class InstagramError(RuntimeError):
     pass
 
 
+def api_host() -> str:
+    explicit = os.environ.get("IG_API_HOST", "").strip()
+    if explicit:
+        return explicit
+    return "graph.facebook.com" if _token().startswith("EAA") else "graph.instagram.com"
+
+
 def _base() -> str:
-    host = os.environ.get("IG_API_HOST", "graph.instagram.com")
+    host = api_host()
     return f"https://{host}/{os.environ.get('IG_API_VERSION', 'v25.0')}"
 
 
@@ -34,7 +42,7 @@ def _token() -> str:
 def _hint(message: str) -> str:
     if "access token" not in message.lower():
         return ""
-    t, host = _token(), os.environ.get("IG_API_HOST", "graph.instagram.com")
+    t, host = _token(), api_host()
     kind = ("an Instagram Login token (starts with IG)" if t.startswith("IG") else
             "a Facebook token (starts with EAA)" if t.startswith("EAA") else
             f"not a recognised token (starts with {t[:3]!r}, {len(t)} characters)")

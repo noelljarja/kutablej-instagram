@@ -111,7 +111,7 @@ def cmd_refresh(_args) -> None:
 def cmd_check(_args) -> None:
     me = instagram.whoami()
     print(f"Instagram connection OK: @{me.get('username')} (id {me.get('id')}) "
-          f"via {os.environ.get('IG_API_HOST', 'graph.instagram.com')}")
+          f"via {instagram.api_host()}")
 
 
 def main() -> None:
