@@ -22,5 +22,35 @@
       "shops": "157"
     },
     "deal": null
+  },
+  {
+    "run_id": "2026-12-12-1929",
+    "status": "partial",
+    "layout": "dark",
+    "theme": "compare_save",
+    "headline_sq": "Mos paguaj më shumë se ç'duhet",
+    "headline_en": "Don't pay more than you should",
+    "subline_sq": "Krahaso çmimet në 157 dyqane online përpara se të blesh.",
+    "search_query": "air fryer",
+    "caption": "I njëjti produkt shpesh shitet me çmime krejt të ndryshme nga një faqe te tjetra. Pse të paguash më tepër kur mund t'i krahasosh të gjitha me një kërkim të vetëm? 🔍\n\nNë kutablej.com kërkon menjëherë mbi 279 432 produkte në 157 dyqane online nga Shqipëria, Kosova, Maqedonia e Veriut dhe diaspora. Zgjedh opsionin më të volitshëm dhe blen drejtpërdrejt nga dyqani përkatës. Shërbimi është 100% falas. Çmimet mund të ndryshojnë.\n\nKliko në linkun në bio dhe gjej çmimin më të mirë!\n\nThe exact same product often comes with very different price tags across shops. Why pay more when you can compare them all in one single search?\n\nOn kutablej.com you can browse over 279,432 products across 157 online shops from Albania, Kosovo, North Macedonia, and the diaspora. Pick the best deal and buy directly from the merchant. Completely free. Prices may change.\n\nCheck the link in bio to start comparing!",
+    "hashtags": [
+      "#krahasocmimet",
+      "#blejonline",
+      "#dyqanonline",
+      "#oferta"
+    ],
+    "story_headline_sq": "Krahaso çmimet para se blesh",
+    "story_cta": "Krahaso te linku",
+    "stats": {
+      "products": "279 432",
+      "shops": "157"
+    },
+    "deal": null,
+    "feed_id": null,
+    "story_id": null,
+    "errors": [
+      "feed: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token",
+      "story: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token"
+    ]
   }
 ]
