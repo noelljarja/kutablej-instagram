@@ -1,14 +1,16 @@
-# kutablej.com: Instagram autopost
+# Ku ta blej? (kutablej.com): Instagram autopost
 
-Every 6 hours this posts **one feed post and one story** to the kutablej Instagram account:
+Every 6 hours this posts **one feed post and one story** to the Ku ta blej? Instagram account:
 
-1. **Claude writes the copy**: Albanian first, English second. Each run gets a different theme (the "Ku ta blej?" brand hook, a category spotlight, gifts from the diaspora, seasonal/holiday tie-ins, follower questions, follow-and-share asks). It sees the last 12 posts so it doesn't repeat itself, and it is told never to invent prices, discounts or delivery promises.
-2. **Pillow draws the images** in brand colours: 1080×1350 feed image (4:5 takes up the most room in the feed) and 1080×1920 story. It rotates through three layouts (red / dark / white) so the grid stays varied. If you put product photos in `assets/products/`, they are used as hero images.
-3. **The Instagram Graph API publishes** the feed post (with caption and hashtags) and the story.
-4. **GitHub Actions runs it** at 02:17, 08:17, 14:17 and 20:17 Albania time (the 02:17 slot is 20:17 in New York, for the US diaspora).
+1. **It reads the live site**: the current product and shop counts ("279 432 produkte nga 157 dyqane"), the categories with their counts, and the discounted products on the homepage. Posts quote real, current numbers and deals.
+2. **Claude writes the copy**: Albanian first, English second. Each run gets a different theme: *deal of the day* (a real discounted product with shop and price), the "Ku ta blej …?" name hook, a category spotlight, "one search instead of 20 tabs", compare prices, shops from Albania, Kosovo, North Macedonia and Montenegro, seasonal tie-ins, a call to shop owners to get listed, and follower questions. It sees the last 12 posts so it doesn't repeat itself. It knows Ku ta blej? is a search engine, not a shop, and may not invent prices, shops or counts.
+3. **Pillow draws the images** in the site's style: Inter, the barcode logo with the orange scanner line, the blue "Kërko" search button, the dark rounded hero card and the light canvas. There are three layouts: *search* (hero card with a search bar), *dark* (big barcode logo) and *deal* (product card with the real photo, discount badge, price, old price and shop). Sizes are 1080×1350 for the feed and 1080×1920 for the story.
+4. **The Instagram Graph API publishes** the feed post (with caption and hashtags) and the story.
+5. **GitHub Actions runs it** at 02:17, 08:17, 14:17 and 20:17 Albania time (the 02:17 slot is 20:17 in New York, for the US diaspora).
 
 ```
-config.yaml                 brand, facts, categories, themes, hashtags, colours  ← edit this
+config.yaml                 brand, facts, themes, hashtags, colours, site_url  ← edit this
+autopost/site.py            reads live counts, categories and deals from the site
 autopost/content.py         Claude copywriting
 autopost/render.py          image design
 autopost/hosting.py         puts images at a public URL (Instagram requires one)
@@ -23,7 +25,7 @@ examples/                   sample output
 ### 1. Instagram account
 1. Create the account (e.g. `@kutablej`) in the Instagram app.
 2. Switch it to a **Business account** (Settings → Account type and tools → Switch to professional → *Business*, category "Shopping & retail"). It must be Business, not Creator: the API only publishes stories to Business accounts.
-3. Put `https://kutablej.com` in the bio link.
+3. Put `https://kutablej.com` in the bio link. Bio suggestion: *Kërko produkte në të gjitha dyqanet online shqiptare 🔎 Gjej produktin, krahaso çmimet, bli direkt te dyqani.*
 
 ### 2. Instagram API access (Meta developer app)
 1. At developers.facebook.com create an app → use case **"Manage messaging & content on Instagram"** (this is the *Instagram API with Instagram Login*; no Facebook Page needed).
@@ -62,14 +64,15 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 - If a run fails (expired token, Instagram error), GitHub emails you. The run log shows Instagram's error message.
 
 ## Before going live: edit `config.yaml`
-- **`facts`** is the most important list. Claude may only claim what's there. Add real selling points: delivery areas and times, payment methods (cash on delivery?), return policy, ongoing offers.
-- **`categories`** should list what the store actually sells.
-- Add a few good **product photos** to `assets/products/`. Posts with real products usually do much better than text-only graphics.
+- **`site_url`** currently points at the Hostinger preview address. Change it to `https://kutablej.com` once the domain is connected. Until then posts still say kutablej.com, so connect the domain before launch.
+- **`facts`**: Claude may only claim what's listed here plus the live data. Add anything true and useful, e.g. that it's free and that there's an English version.
+- **`themes`**: change `weight` to post more or fewer deals, shop-owner posts and so on.
 
 ## Run locally
 ```bash
 pip install -r requirements.txt
-python -m autopost.main generate --sample     # design test, no API key needed
+python -m autopost.main generate --sample                 # design test, no API key needed
+python -m autopost.main generate --sample --layout deal   # same, with a live deal
 export ANTHROPIC_API_KEY=...                  # or: ant auth login
 python -m autopost.main generate              # real copy from Claude → posts/<run_id>/
 python -m autopost.main publish <run_id>      # needs the IG_* and hosting env vars
@@ -78,6 +81,7 @@ python -m autopost.main publish <run_id>      # needs the IG_* and hosting env v
 ## Good to know
 - **Instagram limits:** the API allows 100 published posts per 24 hours; this uses 8 (4 posts + 4 stories).
 - **Stories posted via the API cannot carry link stickers.** The story shows the URL and handle as text. For clickable story links, add a sticker by hand now and then, or save a "Shop" highlight.
+- **Deals go stale.** A deal post quotes the price at the moment it was made and always says prices can change. Stories vanish after 24 hours, but feed posts stay, so treat deal posts as a snapshot.
 - **Posting 4 times a day** is a lot for a new account. If engagement per post drops, change the cron to `17 7,19 * * *` (twice a day) in the workflow. More reach comes from replying to comments, Reels, and collaborations with Albanian creators than from post volume alone.
 - **Hashtags:** Instagram now allows only 5 per post (reported from December 2025), so captions use the 3 core tags plus Claude's 2 most relevant. Change `hashtags.max` in `config.yaml` if this changes.
-- The Poppins font is bundled under the SIL Open Font License (`assets/fonts/OFL.txt`).
+- The Inter font is bundled under the SIL Open Font License (`assets/fonts/OFL.txt`).

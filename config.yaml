@@ -1,84 +1,89 @@
 # ---------------------------------------------------------------------------
-# kutablej.com Instagram autopost: brand + content settings
+# Ku ta blej? (kutablej.com) Instagram autopost: brand + content settings
 # Edit this file freely; every run reads it fresh.
 # ---------------------------------------------------------------------------
 
 brand:
-  name: "kutablej"
+  name: "Ku ta blej?"
   url: "kutablej.com"
-  # Full link used in captions and the "link in bio" reminder.
-  link: "https://kutablej.com"
-  # Instagram handle once you create the account (without @).
+  # Page the bot reads each run for live numbers, categories and current deals.
+  # Switch to https://kutablej.com once the domain points at the site.
+  site_url: "https://surreal-floralwhite-woodcock-66.hostingersite.com/"
   instagram_handle: "kutablej"
-  # "Ku ta blej?" = "Where do I buy it?" The name is the hook, so we lean on it.
-  tagline_sq: "Ku ta blej? Te kutablej.com"
-  tagline_en: "Where do I buy it? At kutablej.com"
+  tagline_sq: "Kërko produkte në të gjitha dyqanet online shqiptare"
+  tagline_en: "Search products across every Albanian online shop"
   description: >
-    kutablej.com is an Albanian online store / marketplace. Shoppers in Albania
-    and Kosovo can order online with home delivery, and Albanians abroad
-    (Italy, Germany, Greece, the UK, Switzerland, the US) can send gifts and
-    products to family back home.
-  # Write facts here and nothing else: Claude is told to never invent offers,
-  # prices, discounts or delivery promises that are not listed here.
+    Ku ta blej? ("Where do I buy it?") is a product search engine for online
+    shops in Albania, Kosovo, North Macedonia and Montenegro, plus Albanian
+    shops abroad (e.g. in Switzerland). You search once, compare prices and
+    discounts across shops, and buy directly from the shop. Ku ta blej? does
+    not sell or deliver anything itself.
+  # Claude may only state these facts (plus the live numbers read from the site).
   facts:
-    - "Online ordering, delivery across Albania"
-    - "Albanians abroad can order for family in Albania"
-  # Product categories the store actually sells; used for "spotlight" posts.
-  categories:
-    - "Elektronikë / Electronics"
-    - "Shtëpi & kuzhinë / Home & kitchen"
-    - "Modë / Fashion"
-    - "Bukuri & kujdes personal / Beauty"
-    - "Lodra & fëmijë / Kids & toys"
-    - "Dhurata / Gifts"
+    - "One search across products from many Albanian online shops"
+    - "Shops from Albania, Kosovo, North Macedonia, Montenegro and Albanian shops abroad"
+    - "Compare prices and see discounts in one place"
+    - "You buy directly from the shop; Ku ta blej? links you there"
+    - "Free to use"
+    - "Shop owners can suggest their shop to be listed (Sugjero një dyqan)"
+    - "Prices and availability can change; always check at the shop"
+  # Used only if the site cannot be read.
+  fallback_stats:
+    products: "279 000+"
+    shops: "157"
 
 colors:
-  primary: "#E41E20"     # Albanian flag red
-  dark: "#111111"
-  light: "#FFFFFF"
-  accent: "#FFC93C"      # warm yellow for highlights / price-style badges
+  ink: "#161414"         # logo bars, dark hero card
+  orange: "#FE6337"      # logo scanner line, discount badges
+  blue: "#4164FE"        # search button / primary actions
+  blue_deep: "#2B4BE6"
+  canvas: "#ECF1F6"      # page background
+  white: "#FFFFFF"
+  muted: "#79716B"       # secondary text (stone-500)
 
-# Languages: Albanian first (home market + diaspora all read it), English second
-# so non-Albanian-speaking second-generation diaspora and foreigners follow.
 languages:
   primary: "sq"
   secondary: "en"
 
-# Content themes. One is picked per run, never the same as the last few runs.
+# One theme per run, never the same as either of the last two runs.
+# weight = how often it is picked relative to the others.
 themes:
-  - id: brand_hook
-    brief: "Play on the name: 'Ku ta blej?' – the answer is always kutablej.com."
+  - id: deal_spotlight
+    weight: 3
+    brief: "Feature the real discounted product given below: product, shop, price, old price. Quote prices exactly."
+  - id: search_hook
+    weight: 2
+    brief: "Play on the name: someone asks 'Ku ta blej ...?' (a specific everyday product) and the answer is: search it on kutablej.com."
   - id: category_spotlight
-    brief: "Spotlight one product category from the list above."
-  - id: diaspora_gift
-    brief: "Albanians abroad: order online and have it delivered to family in Albania."
-  - id: convenience
-    brief: "Shop from the sofa, no queues, no searching shop to shop in town."
-  - id: trust
-    brief: "Simple, safe ordering; real Albanian store; customer support in Albanian."
+    weight: 2
+    brief: "Spotlight one category from the live list, using its real product count."
+  - id: one_search_many_shops
+    weight: 1
+    brief: "One search instead of opening 20 tabs: the live product and shop counts."
+  - id: compare_save
+    weight: 1
+    brief: "Compare prices across shops before buying, so you don't pay more than you need to."
+  - id: region_diaspora
+    weight: 1
+    brief: "Shops from Albania, Kosovo, North Macedonia, Montenegro and Albanian shops abroad, all in one place."
   - id: seasonal
-    brief: "Tie in to the current season, holiday or event in Albania/Kosovo (use the date given)."
+    weight: 1
+    brief: "Tie in to the current season, holiday or shopping moment in Albania/Kosovo (use today's date)."
+  - id: shop_owners
+    weight: 1
+    brief: "Talk to online shop owners: suggest your shop so customers find your products (Sugjero një dyqan)."
   - id: question_engagement
-    brief: "Ask followers a question (what should we stock next? what are you looking for?) to drive comments."
-  - id: follow_share
-    brief: "Ask people to follow the page and share it with a friend who is always asking 'ku ta blej?'."
+    weight: 1
+    brief: "Ask followers what they are looking for right now, or which shop we should add next, to get comments."
 
 hashtags:
   # Instagram now caps posts at 5 hashtags (since Dec 2025). The core tags are
   # always used; Claude fills the remaining slots with the most relevant tags.
   max: 5
-  core: ["#kutablej", "#shqiperi", "#albania"]
-  pool: ["#tirana", "#durres", "#vlore", "#shkoder", "#korce", "#elbasan", "#kosova",
-         "#prishtina", "#shqiptaret", "#diaspora", "#albaniandiaspora", "#albanian",
-         "#shoponline", "#onlineshopping", "#madeinalbania", "#dhurata", "#oferta",
-         "#visitalbania", "#shqip", "#ecommerce"]
+  core: ["#kutablej", "#shqiperi", "#kosova"]
+  pool: ["#albania", "#tirana", "#prishtina", "#shqiptaret", "#diaspora", "#blejonline",
+         "#dyqanonline", "#oferta", "#zbritje", "#shoponline", "#krahasocmimet", "#shqip"]
 
-# Optional: drop product photos (jpg/png) in assets/products/ and they will be
-# used as the hero image on some posts. With no photos the design is typographic.
-products_dir: "assets/products"
-
-# Claude settings
 model: "claude-opus-5-5"
 effort: "medium"
-# How many past posts to show Claude so it does not repeat itself.
 history_window: 12

@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import json
 import random
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, field
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 import anthropic
+
+from .site import SiteData, Deal
 
 SCHEMA = {
     "type": "object",
@@ -15,34 +17,35 @@ SCHEMA = {
         "headline_sq": {"type": "string", "description": "Albanian headline for the image, max 7 words"},
         "headline_en": {"type": "string", "description": "English version of the headline, max 7 words"},
         "subline_sq": {"type": "string", "description": "Albanian supporting line for the image, max 12 words"},
-        "badge": {"type": "string", "description": "1-3 word sticker text, e.g. 'E RE', 'DHURATË', 'DIASPORA'"},
+        "search_query": {"type": "string", "description": "What a person would type in the search bar for this post, 1-4 words, Albanian, lowercase"},
         "caption": {"type": "string", "description": "Full Instagram caption: Albanian first, blank line, English. Ends with a call to action pointing to the link in bio. No hashtags here."},
         "hashtags": {"type": "array", "items": {"type": "string"}, "description": "2-4 extra hashtags most relevant to this post, each starting with #"},
         "story_headline_sq": {"type": "string", "description": "Very short Albanian story text, max 5 words"},
         "story_cta": {"type": "string", "description": "Story call to action, max 4 words, Albanian"},
     },
-    "required": ["headline_sq", "headline_en", "subline_sq", "badge", "caption",
+    "required": ["headline_sq", "headline_en", "subline_sq", "search_query", "caption",
                  "hashtags", "story_headline_sq", "story_cta"],
     "additionalProperties": False,
 }
 
-SYSTEM = """You are the social media copywriter for {name} ({url}), an Albanian e-commerce site.
-Goal: grow the Instagram account and send visitors to the site, from Albania, Kosovo and the Albanian diaspora abroad.
+SYSTEM = """You are the social media copywriter for {name} ({url}).
+Goal: grow the Instagram account and bring people to the site, from Albania, Kosovo, North Macedonia, Montenegro and the Albanian diaspora.
 
-About the brand:
+What it is:
 {description}
 Tagline: {tagline_sq} / {tagline_en}
-Categories: {categories}
 
-Facts you may state (state nothing beyond these):
+Facts you may state (and nothing beyond these and the live data in the user message):
 {facts}
 
 Rules:
-- Write natural, warm, modern Albanian (standard Albanian with correct ë and ç), like a local brand would, not a translation. English second.
-- Never invent prices, discounts, promo codes, delivery times, free shipping or other promises that are not in the facts.
+- Ku ta blej? is a search engine, not a shop. Never say "order from us", "we deliver", "our products" or similar. People search here and buy at the shop.
+- Write natural, warm, modern Albanian (standard Albanian, correct ë and ç), like a local brand would. English second.
+- Quote numbers, prices and shop names exactly as given. Never invent prices, discounts, shops or counts.
+- When you mention a price, add that prices can change ("Çmimet mund të ndryshojnë").
 - Instagram captions cannot contain clickable links, so point people to the link in bio ({url}).
 - Keep image text very short: it is read in under two seconds on a phone.
-- Use at most 3 emoji in the caption. Use no emoji in headlines, badges or story text.
+- At most 3 emoji in the caption, none in headlines or story text.
 - Each post must feel different from the recent ones listed by the user."""
 
 
@@ -52,11 +55,13 @@ class PostContent:
     headline_sq: str
     headline_en: str
     subline_sq: str
-    badge: str
+    search_query: str
     caption: str
     hashtags: list[str]
     story_headline_sq: str
     story_cta: str
+    stats: dict = field(default_factory=dict)        # {"products": "...", "shops": "..."}
+    deal: dict | None = None                         # Deal.to_dict() for deal posts
 
     def full_caption(self, core_tags: list[str], max_tags: int = 5) -> str:
         tags: list[str] = []
@@ -70,29 +75,50 @@ class PostContent:
         return asdict(self)
 
 
-def pick_theme(cfg: dict, history: list[dict]) -> dict:
-    recent = [h.get("theme") for h in history[-3:]]
-    choices = [t for t in cfg["themes"] if t["id"] not in recent] or cfg["themes"]
-    return random.choice(choices)
+def pick_theme(cfg: dict, history: list[dict], site: SiteData) -> dict:
+    recent = {h.get("theme") for h in history[-2:]}
+    themes = [t for t in cfg["themes"] if t["id"] not in recent] or cfg["themes"]
+    if not site.deals:
+        themes = [t for t in themes if t["id"] != "deal_spotlight"] or themes
+    return random.choices(themes, weights=[t.get("weight", 1) for t in themes])[0]
 
 
-def generate(cfg: dict, history: list[dict], now: datetime | None = None) -> PostContent:
+def pick_deal(site: SiteData, history: list[dict]) -> Deal | None:
+    used = {(h.get("deal") or {}).get("name") for h in history}
+    good = [d for d in site.deals if d.discount and d.discount >= 15 and d.name not in used and d.image_url]
+    pool = good or [d for d in site.deals if d.name not in used] or site.deals
+    if not pool:
+        return None
+    # Favour bigger discounts, keep some variety in shops.
+    pool.sort(key=lambda d: d.discount or 0, reverse=True)
+    return random.choice(pool[:12])
+
+
+def stats_of(cfg: dict, site: SiteData) -> dict:
+    fb = cfg["brand"].get("fallback_stats", {})
+    return {"products": site.products or fb.get("products"), "shops": site.shops or fb.get("shops")}
+
+
+def generate(cfg: dict, history: list[dict], site: SiteData, now: datetime | None = None) -> PostContent:
     now = now or datetime.now(timezone.utc)
-    theme = pick_theme(cfg, history)
+    theme = pick_theme(cfg, history, site)
+    deal = pick_deal(site, history) if theme["id"] == "deal_spotlight" else None
+    stats = stats_of(cfg, site)
     b = cfg["brand"]
     system = SYSTEM.format(
         name=b["name"], url=b["url"], description=b["description"].strip(),
         tagline_sq=b["tagline_sq"], tagline_en=b["tagline_en"],
-        categories=", ".join(b["categories"]),
         facts="\n".join(f"- {f}" for f in b["facts"]),
     )
-    recent = [
-        {"theme": h.get("theme"), "headline": h.get("headline_sq"), "caption_start": h.get("caption", "")[:120]}
-        for h in history[-cfg.get("history_window", 12):]
-    ]
+    recent = [{"theme": h.get("theme"), "headline": h.get("headline_sq"), "caption_start": h.get("caption", "")[:120]}
+              for h in history[-cfg.get("history_window", 12):]]
+    live = {"products_total": stats["products"], "shops_total": stats["shops"],
+            "categories": site.summary()["categories"]}
     user = (
         f"Now in Albania: {now.astimezone(ZoneInfo('Europe/Tirane')):%A %d %B %Y, %H:%M}.\n"
-        f"Theme for this post: {theme['id']}: {theme['brief']}\n"
+        f"Live data from the site right now: {json.dumps(live, ensure_ascii=False)}\n"
+        + (f"Deal to feature: {json.dumps(deal.to_dict(), ensure_ascii=False)}\n" if deal else "")
+        + f"Theme for this post: {theme['id']}: {theme['brief']}\n"
         f"Hashtag ideas (pick at most 4): {' '.join(cfg['hashtags']['pool'])}\n\n"
         f"Recent posts (do not repeat their headlines or openings):\n{json.dumps(recent, ensure_ascii=False, indent=1)}\n\n"
         "Write one feed post and one matching story."
@@ -104,10 +130,8 @@ def generate(cfg: dict, history: list[dict], now: datetime | None = None) -> Pos
         max_tokens=16000,
         system=system,
         messages=[{"role": "user", "content": user}],
-        output_config={
-            "effort": cfg.get("effort", "medium"),
-            "format": {"type": "json_schema", "schema": SCHEMA},
-        },
+        output_config={"effort": cfg.get("effort", "medium"),
+                       "format": {"type": "json_schema", "schema": SCHEMA}},
         # If the main model declines, the API retries on a fallback model in the same call.
         betas=["server-side-fallback-2026-07-01"],
         fallbacks="default",
@@ -116,25 +140,35 @@ def generate(cfg: dict, history: list[dict], now: datetime | None = None) -> Pos
         raise RuntimeError(f"Claude declined to write this post: {response.stop_details}")
     if response.stop_reason == "max_tokens":
         raise RuntimeError("Claude's answer was cut off (max_tokens)")
-    text = next(blk.text for blk in response.content if blk.type == "text")
-    data = json.loads(text)
-    return PostContent(theme=theme["id"], **data)
+    data = json.loads(next(blk.text for blk in response.content if blk.type == "text"))
+    return PostContent(theme=theme["id"], stats=stats, deal=deal.to_dict() if deal else None, **data)
 
 
-def sample(cfg: dict) -> PostContent:
-    """Fixed content for testing the design without calling the API."""
+def sample(cfg: dict, site: SiteData | None = None, deal: bool = False) -> PostContent:
+    """Fixed copy for testing the design without calling the API."""
+    site = site or SiteData()
+    stats = stats_of(cfg, site)
+    d = pick_deal(site, []) if deal else None
+    if d:
+        return PostContent(
+            theme="deal_spotlight", stats=stats, deal=d.to_dict(),
+            headline_sq="Oferta e ditës", headline_en="Deal of the day",
+            subline_sq=f"Gjeta këtë te {d.shop}. Krahaso çmimet te kutablej.com.",
+            search_query=d.name.lower()[:28],
+            caption=(f"{d.name} te {d.shop}: {d.price}" + (f" në vend të {d.old_price}" if d.old_price else "")
+                     + ". Çmimet mund të ndryshojnë, kontrollo te dyqani.\n\n"
+                     f"{d.name} at {d.shop}: {d.price}. Prices can change.\n\n👉 Linku në bio / Link in bio"),
+            hashtags=["#oferta", "#zbritje"], story_headline_sq="Oferta e ditës", story_cta="Kërko te kutablej.com")
     return PostContent(
-        theme="brand_hook",
-        headline_sq="Ku ta blej? Këtu, me një klik.",
-        headline_en="Where do I buy it? Right here.",
-        subline_sq="Gjithçka që kërkon, në një vend, me dorëzim në shtëpi.",
-        badge="E RE",
-        caption=("Sa herë e ke pyetur veten \"ku ta blej?\" 🤔 Tani përgjigjja është e thjeshtë: "
-                 "kutablej.com. Porosit online dhe merre në derë.\n\n"
-                 "How many times have you asked \"where do I buy it?\" Now the answer is easy: "
-                 "kutablej.com. Order online, delivered to your door.\n\n👉 Linku në bio / Link in bio"),
-        hashtags=["#tirana", "#kosova", "#diaspora", "#shoponline", "#dhurata", "#shqiptaret",
-                  "#onlineshopping", "#albanian"],
-        story_headline_sq="Ku ta blej?",
-        story_cta="Vizito kutablej.com",
-    )
+        theme="search_hook", stats=stats,
+        headline_sq="Ku ta blej? Kërkoje një herë.",
+        headline_en="Where do I buy it? Search once.",
+        subline_sq=f"{stats['products']} produkte nga {stats['shops']} dyqane online, në një vend.",
+        search_query="fshesë me korrent",
+        caption=("Po kërkon një fshesë me korrent dhe ke hapur 10 faqe dyqanesh? 🤯 "
+                 f"Te Ku ta blej? kërkon një herë në {stats['shops']} dyqane online shqiptare "
+                 "dhe blen direkt te dyqani.\n\n"
+                 f"Looking for something and opened 10 shop tabs? Search {stats['shops']} Albanian "
+                 "online shops at once on Ku ta blej?, then buy straight from the shop.\n\n👉 Linku në bio / Link in bio"),
+        hashtags=["#blejonline", "#shqiptaret"],
+        story_headline_sq="Ku ta blej?", story_cta="Kërko te kutablej.com")

@@ -1,6 +1,6 @@
 """kutablej.com Instagram autopost.
 
-  python -m autopost.main generate [--sample] [--layout red|dark|light]
+  python -m autopost.main generate [--sample] [--layout search|dark|deal]
       Writes copy + images to posts/<run_id>/ and prints the run id.
   python -m autopost.main publish <run_id>
       Uploads the images and publishes the feed post + story.
@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 from . import content as content_mod
-from . import hosting, instagram, render
+from . import hosting, instagram, render, site
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
@@ -46,10 +46,21 @@ def cmd_generate(args) -> str:
     out = POSTS / run_id
     out.mkdir(parents=True, exist_ok=True)
 
-    post = content_mod.sample(cfg) if args.sample else content_mod.generate(cfg, history)
-    layout = args.layout or ["red", "dark", "light"][len(history) % 3]  # rotate for a varied grid
-    render.render_feed(post, cfg, out, layout)
-    render.render_story(post, cfg, out, layout)
+    live = site.fetch(cfg["brand"]["site_url"])
+    print(f"Site: {live.products} products, {live.shops} shops, {len(live.categories)} categories, "
+          f"{len(live.deals)} deals", file=sys.stderr)
+    if args.sample:
+        post = content_mod.sample(cfg, live, deal=args.layout == "deal")
+    else:
+        post = content_mod.generate(cfg, history, live)
+
+    if post.deal:
+        layout = "deal"
+    else:  # alternate the two other looks for a varied grid
+        last = next((h.get("layout") for h in reversed(history) if h.get("layout") != "deal"), "dark")
+        layout = args.layout if args.layout in ("search", "dark") else ("search" if last == "dark" else "dark")
+    product_img = site.download_image(post.deal.get("image_url")) if post.deal else None
+    render.render(post, cfg, out, layout, product_img)
     caption = post.full_caption(cfg["hashtags"]["core"], cfg["hashtags"].get("max", 5))
     (out / "caption.txt").write_text(caption, encoding="utf-8")
     (out / "content.json").write_text(json.dumps(post.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
@@ -95,7 +106,7 @@ def main() -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate")
     g.add_argument("--sample", action="store_true", help="use built-in sample copy, no API call")
-    g.add_argument("--layout", choices=["red", "dark", "light"])
+    g.add_argument("--layout", choices=list(render.LAYOUTS))
     g.set_defaults(func=cmd_generate)
     pub = sub.add_parser("publish")
     pub.add_argument("run_id")
