@@ -89,5 +89,32 @@
       "feed: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token [The IG_ACCESS_TOKEN secret looks like a Facebook token (starts with EAA); host is graph.instagram.com. Facebook tokens need the IG_API_HOST variable set to graph.facebook.com.]",
       "story: POST 17841453807042720/media -> 400: Invalid OAuth access token - Cannot parse access token [The IG_ACCESS_TOKEN secret looks like a Facebook token (starts with EAA); host is graph.instagram.com. Facebook tokens need the IG_API_HOST variable set to graph.facebook.com.]"
     ]
+  },
+  {
+    "run_id": "2026-12-12-1941",
+    "status": "published",
+    "layout": "search",
+    "theme": "search_hook",
+    "headline_sq": "Ku ta blej një orë smart?",
+    "headline_en": "Where can I buy a smartwatch?",
+    "subline_sq": "Gjej dhe krahaso ofertat nga 157 dyqane online.",
+    "search_query": "smartwatch",
+    "caption": "Kur pyetja është \"Ku ta blej?\", përgjigjen e gjen menjëherë te kutablej.com. ⌚\n\nNuk ke pse kërkon faqe më faqe për të parë kush e ka më lirë. Shkruaj emrin e produktit dhe shiko menjëherë ofertat nga 157 dyqane online në Shqipëri, Kosovë, Maqedoni të Veriut e më gjerë. Krahaso çmimet falas dhe bli direkt te dyqani përkatës.\n\nKërko produktin tënd të preferuar te linku në bio!\n\nWhenever you wonder \"Where do I buy it?\", kutablej.com has your answer.\n\nStop checking individual sites one by one. Search once across 157 online shops from Albania, Kosovo, North Macedonia, and beyond, compare prices, and buy directly from the store.\n\nStart your search via the link in bio!",
+    "hashtags": [
+      "#blejonline",
+      "#krahasocmimet",
+      "#dyqanonline",
+      "#shqip"
+    ],
+    "story_headline_sq": "Ku ta blesh më lirë?",
+    "story_cta": "Krahaso çmimet këtu",
+    "stats": {
+      "products": "279 432",
+      "shops": "157"
+    },
+    "deal": null,
+    "feed_id": "18123879584095700",
+    "story_id": "18122414978012656",
+    "errors": []
   }
 ]
