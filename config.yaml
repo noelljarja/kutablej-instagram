@@ -6,9 +6,13 @@
 brand:
   name: "Ku ta blej?"
   url: "kutablej.com"
-  # Page the bot reads each run for live numbers, categories and current deals.
-  # Switch to https://kutablej.com once the domain points at the site.
-  site_url: "https://surreal-floralwhite-woodcock-66.hostingersite.com/"
+  # Pages the bot reads each run for live numbers, categories and current deals,
+  # tried in order. Until kutablej.com is live the preview address is used;
+  # after the move it picks up kutablej.com by itself. Remove the preview line
+  # once the old address is switched off.
+  site_urls:
+    - "https://kutablej.com/"
+    - "https://surreal-floralwhite-woodcock-66.hostingersite.com/"
   instagram_handle: "kutablej"
   tagline_sq: "Kërko produkte në të gjitha dyqanet online shqiptare"
   tagline_en: "Search products across every Albanian online shop"

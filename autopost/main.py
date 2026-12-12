@@ -46,8 +46,8 @@ def cmd_generate(args) -> str:
     out = POSTS / run_id
     out.mkdir(parents=True, exist_ok=True)
 
-    live = site.fetch(cfg["brand"]["site_url"])
-    print(f"Site: {live.products} products, {live.shops} shops, {len(live.categories)} categories, "
+    live = site.fetch(cfg["brand"]["site_urls"])
+    print(f"Site ({live.source or 'unreachable, using fallback numbers'}): {live.products} products, {live.shops} shops, {len(live.categories)} categories, "
           f"{len(live.deals)} deals", file=sys.stderr)
     if args.sample:
         post = content_mod.sample(cfg, live, deal=args.layout == "deal")

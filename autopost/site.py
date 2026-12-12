@@ -36,6 +36,7 @@ class SiteData:
     shops: str | None = None             # "157"
     categories: list[tuple[str, str]] = field(default_factory=list)  # [("Elektronikë", "17 293")]
     deals: list[Deal] = field(default_factory=list)
+    source: str | None = None            # which URL was read
 
     def summary(self) -> dict:
         return {"products": self.products, "shops": self.shops,
@@ -46,12 +47,22 @@ def _text(s: str) -> str:
     return html.unescape(re.sub(r"<!-- -->|<[^>]+>", "", s)).strip()
 
 
-def fetch(url: str) -> SiteData:
+def fetch(urls: str | list[str]) -> SiteData:
+    """Read the first URL that serves the Ku ta blej? homepage."""
+    for url in [urls] if isinstance(urls, str) else urls:
+        try:
+            r = requests.get(url, headers=UA, timeout=30)
+        except requests.RequestException:
+            continue
+        if r.ok and "produkte nga" in r.text:
+            data = parse(r.text)
+            data.source = url
+            return data
+    return SiteData()
+
+
+def parse(page: str) -> SiteData:
     data = SiteData()
-    try:
-        page = requests.get(url, headers=UA, timeout=30).text
-    except requests.RequestException:
-        return data
 
     m = re.search(r"([\d\s  ]+)\s*produkte nga\s*([\d\s  ]+)\s*dyqane", _text(page))
     if m:

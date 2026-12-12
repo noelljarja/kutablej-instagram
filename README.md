@@ -9,7 +9,7 @@ Every 6 hours this posts **one feed post and one story** to the Ku ta blej? Inst
 5. **GitHub Actions runs it** at 02:17, 08:17, 14:17 and 20:17 Albania time (the 02:17 slot is 20:17 in New York, for the US diaspora).
 
 ```
-config.yaml                 brand, facts, themes, hashtags, colours, site_url  ← edit this
+config.yaml                 brand, facts, themes, hashtags, colours, site_urls  ← edit this
 autopost/site.py            reads live counts, categories and deals from the site
 autopost/content.py         Claude copywriting
 autopost/render.py          image design
@@ -38,7 +38,9 @@ examples/                   sample output
 ### 3. Image hosting
 Instagram downloads the image from a public URL. Choose one:
 
-- **`ftp` (recommended)**: upload to your own hosting, so images are served from `https://kutablej.com/ig/...`. On Hostinger: hPanel → Files → FTP Accounts gives you host, user and password. Create `public_html/ig`.
+- **`ftp` (recommended)**: upload to your own hosting, so images are served from your domain. On Hostinger: hPanel → Files → FTP Accounts gives you host, user and password. Create `public_html/ig`.
+  - `PUBLIC_BASE_URL` must be an address that serves that folder **right now**. Before the domain move that is the preview address (e.g. `https://surreal-floralwhite-woodcock-66.hostingersite.com/ig`); after the move, change the variable to `https://kutablej.com/ig`. It's one repository variable and no code changes.
+  - Check it once: upload any image to `public_html/ig/` and open its address in a browser. If the site is a Node.js app on Hostinger, static files may not be served from `public_html`; in that case use the `github` option or a subdomain such as `img.kutablej.com`.
 - **`github`**: if this repository is **public**, the images are committed and served from raw.githubusercontent.com. No extra accounts, but the images live in git (old ones are pruned after 14 days).
 
 ### 4. Put it on GitHub
@@ -64,7 +66,7 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 - If a run fails (expired token, Instagram error), GitHub emails you. The run log shows Instagram's error message.
 
 ## Before going live: edit `config.yaml`
-- **`site_url`** currently points at the Hostinger preview address. Change it to `https://kutablej.com` once the domain is connected. Until then posts still say kutablej.com, so connect the domain before launch.
+- **`site_urls`**: the bot tries `https://kutablej.com` first and falls back to the Hostinger preview address, so it keeps working before and after the domain move with no change. Posts always say kutablej.com, so ideally launch the Instagram once the domain is live. Remove the preview line when the old address is switched off.
 - **`facts`**: Claude may only claim what's listed here plus the live data. Add anything true and useful, e.g. that it's free and that there's an English version.
 - **`themes`**: change `weight` to post more or fewer deals, shop-owner posts and so on.
 
