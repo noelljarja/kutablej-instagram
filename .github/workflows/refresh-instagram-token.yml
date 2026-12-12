@@ -1,0 +1,31 @@
+name: Refresh Instagram token
+
+# Long-lived Instagram tokens expire after 60 days. This extends the token
+# every ~3 weeks and stores the new one back into the IG_ACCESS_TOKEN secret.
+# Needs a GH_ADMIN_TOKEN secret: a fine-grained personal access token for this
+# repository with "Secrets: Read and write" permission.
+# Only for Instagram Login tokens (IG_API_HOST=graph.instagram.com).
+
+on:
+  schedule:
+    - cron: "43 3 1,22 * *"
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Refresh and store token
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
+        run: |
+          NEW=$(python -m autopost.main refresh-token)
+          echo "::add-mask::$NEW"
+          gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
+          echo "Token refreshed."

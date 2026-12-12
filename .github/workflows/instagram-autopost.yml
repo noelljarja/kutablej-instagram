@@ -1,0 +1,89 @@
+name: Instagram autopost
+
+on:
+  schedule:
+    # Every 6 hours at 01:17, 07:17, 13:17, 19:17 UTC
+    # = 02:17 / 08:17 / 14:17 / 20:17 in Albania (CET), and 20:17 the evening before in New York.
+    # Minute 17 avoids GitHub's busy top-of-hour slot, which can delay runs.
+    - cron: "17 1,7,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Generate only, do not publish to Instagram"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-autopost
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_API_HOST: ${{ vars.IG_API_HOST || 'graph.instagram.com' }}
+      IMAGE_HOST: ${{ vars.IMAGE_HOST || 'ftp' }}
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+      FTP_DIR: ${{ vars.FTP_DIR || 'public_html/ig' }}
+      PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Generate copy and images
+        id: gen
+        run: echo "run_id=$(python -m autopost.main generate | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep a copy of the post as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: post-${{ steps.gen.outputs.run_id }}
+          path: posts/${{ steps.gen.outputs.run_id }}
+          retention-days: 30
+
+      - name: Commit images (only when hosting on GitHub)
+        if: env.IMAGE_HOST == 'github'
+        run: |
+          git config user.name "kutablej-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Keep the repo small: drop images older than 14 days.
+          python - <<'PY'
+          import datetime, pathlib
+          cutoff = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
+          for d in pathlib.Path("posts").iterdir():
+              if d.is_dir() and d.name[:10] < cutoff:
+                  for img in d.glob("*.jpg"):
+                      img.unlink()
+          PY
+          git add -A posts && git add -f posts/${{ steps.gen.outputs.run_id }}/*.jpg
+          git commit -m "Post images ${{ steps.gen.outputs.run_id }}" && git push
+          sleep 20  # give raw.githubusercontent.com a moment
+
+      - name: Publish to Instagram (feed post + story)
+        if: env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
+        run: python -m autopost.main publish "${{ steps.gen.outputs.run_id }}"
+
+      - name: Save post history
+        if: always() && steps.gen.outputs.run_id != ''
+        run: |
+          git config user.name "kutablej-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase --autostash || true
+          git add state posts
+          git commit -m "Post history ${{ steps.gen.outputs.run_id }}" || exit 0
+          git push

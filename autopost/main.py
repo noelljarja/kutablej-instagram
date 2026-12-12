@@ -1,0 +1,109 @@
+"""kutablej.com Instagram autopost.
+
+  python -m autopost.main generate [--sample] [--layout red|dark|light]
+      Writes copy + images to posts/<run_id>/ and prints the run id.
+  python -m autopost.main publish <run_id>
+      Uploads the images and publishes the feed post + story.
+  python -m autopost.main refresh-token
+      Prints a refreshed long-lived Instagram token.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from . import content as content_mod
+from . import hosting, instagram, render
+
+ROOT = Path(__file__).resolve().parent.parent
+POSTS = ROOT / "posts"
+HISTORY = ROOT / "state" / "history.json"
+
+
+def load_cfg() -> dict:
+    return yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+
+
+def load_history() -> list[dict]:
+    return json.loads(HISTORY.read_text(encoding="utf-8")) if HISTORY.exists() else []
+
+
+def save_history(history: list[dict]) -> None:
+    HISTORY.parent.mkdir(parents=True, exist_ok=True)
+    HISTORY.write_text(json.dumps(history[-200:], ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def cmd_generate(args) -> str:
+    cfg = load_cfg()
+    history = load_history()
+    run_id = datetime.now(timezone.utc).strftime("%Y-%m-%d-%H%M")
+    out = POSTS / run_id
+    out.mkdir(parents=True, exist_ok=True)
+
+    post = content_mod.sample(cfg) if args.sample else content_mod.generate(cfg, history)
+    layout = args.layout or ["red", "dark", "light"][len(history) % 3]  # rotate for a varied grid
+    render.render_feed(post, cfg, out, layout)
+    render.render_story(post, cfg, out, layout)
+    caption = post.full_caption(cfg["hashtags"]["core"], cfg["hashtags"].get("max", 5))
+    (out / "caption.txt").write_text(caption, encoding="utf-8")
+    (out / "content.json").write_text(json.dumps(post.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
+
+    history.append({"run_id": run_id, "status": "generated", "layout": layout, **post.to_dict()})
+    save_history(history)
+    print(run_id)
+    return run_id
+
+
+def cmd_publish(args) -> None:
+    out = POSTS / args.run_id
+    caption = (out / "caption.txt").read_text(encoding="utf-8")
+    urls = hosting.publish_files([out / "feed.jpg", out / "story.jpg"], args.run_id)
+    print("Image URLs:", urls, file=sys.stderr)
+
+    result = {"feed_id": None, "story_id": None, "errors": []}
+    try:
+        result["feed_id"] = instagram.post_image(urls["feed"], caption)
+    except Exception as e:  # keep going so the story still goes out
+        result["errors"].append(f"feed: {e}")
+    try:
+        result["story_id"] = instagram.post_story(urls["story"])
+    except Exception as e:
+        result["errors"].append(f"story: {e}")
+
+    history = load_history()
+    for h in history:
+        if h.get("run_id") == args.run_id:
+            h.update(status="published" if not result["errors"] else "partial", **result)
+    save_history(history)
+    print(json.dumps(result, indent=2))
+    if result["errors"]:
+        sys.exit(1)
+
+
+def cmd_refresh(_args) -> None:
+    print(instagram.refresh_token())
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("generate")
+    g.add_argument("--sample", action="store_true", help="use built-in sample copy, no API call")
+    g.add_argument("--layout", choices=["red", "dark", "light"])
+    g.set_defaults(func=cmd_generate)
+    pub = sub.add_parser("publish")
+    pub.add_argument("run_id")
+    pub.set_defaults(func=cmd_publish)
+    sub.add_parser("refresh-token").set_defaults(func=cmd_refresh)
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

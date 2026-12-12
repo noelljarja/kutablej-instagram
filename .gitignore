@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+# Images are only committed when IMAGE_HOST=github (the workflow force-adds them).
+posts/**/*.jpg
+!examples/*.jpg
