@@ -30,12 +30,17 @@ examples/                   sample output
 4. Put `https://kutablej.com` in the bio link. Bio suggestion: *Kërko produkte në të gjitha dyqanet online shqiptare 🔎 Gjej produktin, krahaso çmimet, bli direkt te dyqani.*
 
 ### 2. Instagram API access (Meta developer app)
-1. At developers.facebook.com create an app → use case **"Manage messaging & content on Instagram"** (this is the *Instagram API with Instagram Login*; no Facebook Page needed).
-2. Under *API setup with Instagram login*, add the kutablej account as a tester/account and **generate an access token** with the `instagram_business_basic` and `instagram_business_content_publish` permissions.
-3. Note the **Instagram user ID** shown next to the token. The generated token is long-lived (60 days); the refresh workflow keeps renewing it.
-4. While the app is in *Development* mode it can publish to accounts you've added as testers, which is all you need for your own account.
+Meta's app dashboard offers **API setup with Unified login** and **API setup with Facebook login** (older dashboards showed "Instagram login" instead).
 
-> Connecting through a Facebook Page instead? Also fine: set the repository variable `IG_API_HOST=graph.facebook.com` and use a Page-linked token. The auto-refresh workflow only applies to Instagram Login tokens.
+**Unified login (recommended):**
+1. At developers.facebook.com create an app for managing content on Instagram, and choose **API setup with Unified login**.
+2. Connect the kutablej Instagram account (a Meta business portfolio is needed, no Facebook Page) and generate a token with the `instagram_basic` and `instagram_content_publish` permissions. Choose a token without an expiry date if offered (a business "system user" token).
+3. Note the **Instagram account ID** shown for kutablej.
+4. In GitHub add the secrets `IG_ACCESS_TOKEN` (starts with `EAA`) and `IG_USER_ID`, and the **variable** `IG_API_HOST` = `graph.facebook.com`.
+
+If you instead get a token starting with `IG` ("Instagram login"), leave `IG_API_HOST` unset. Those tokens last 60 days, and the refresh workflow renews them (needs `GH_ADMIN_TOKEN`).
+
+Each real run first runs **Check Instagram connection**, which prints `Instagram connection OK: @kutablej` or explains what's wrong with the token, before anything is posted.
 
 ### 3. Image hosting
 Instagram downloads each image from a public URL.
@@ -52,10 +57,11 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 | `IG_ACCESS_TOKEN` | from step 2 |
 | `IG_USER_ID` | from step 2 |
 | `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD` | only for `ftp` hosting (not needed by default) |
-| `GH_ADMIN_TOKEN` | fine-grained PAT for this repo with *Secrets: read & write*; lets the refresh workflow save the renewed Instagram token |
+| `GH_ADMIN_TOKEN` | only for `IG…` tokens: fine-grained PAT for this repo with *Secrets: read & write*, so the refresh workflow can save the renewed token |
 
 | Variables | |
 |---|---|
+| `IG_API_HOST` | `graph.facebook.com` for Unified/Facebook login tokens (`EAA…`); unset for `IG…` tokens |
 | `IMAGE_HOST` | leave unset (defaults to `github`); `ftp` only with a static-file host |
 | `PUBLIC_BASE_URL` | e.g. `https://kutablej.com/ig` (ftp only) |
 | `FTP_DIR` | e.g. `public_html/ig` (ftp only, default shown) |

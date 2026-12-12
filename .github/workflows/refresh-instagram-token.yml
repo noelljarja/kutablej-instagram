@@ -26,6 +26,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_ADMIN_TOKEN }}
         run: |
           NEW=$(python -m autopost.main refresh-token)
+          if [ -z "$NEW" ]; then exit 0; fi
           echo "::add-mask::$NEW"
           gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"
           echo "Token refreshed."

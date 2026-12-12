@@ -5,7 +5,9 @@
   python -m autopost.main publish <run_id>
       Uploads the images and publishes the feed post + story.
   python -m autopost.main refresh-token
-      Prints a refreshed long-lived Instagram token.
+      Prints a refreshed long-lived Instagram token (Instagram Login tokens only).
+  python -m autopost.main check
+      Tests the Instagram token and account ID without posting.
 """
 from __future__ import annotations
 
@@ -98,7 +100,18 @@ def cmd_publish(args) -> None:
 
 
 def cmd_refresh(_args) -> None:
+    if not instagram._token().startswith("IG"):
+        # Unified/Facebook login (EAA...) tokens can't be renewed this way; business
+        # system-user tokens are normally created without an expiry date.
+        print("Not an Instagram Login token; nothing to refresh.", file=sys.stderr)
+        return
     print(instagram.refresh_token())
+
+
+def cmd_check(_args) -> None:
+    me = instagram.whoami()
+    print(f"Instagram connection OK: @{me.get('username')} (id {me.get('id')}) "
+          f"via {os.environ.get('IG_API_HOST', 'graph.instagram.com')}")
 
 
 def main() -> None:
@@ -112,6 +125,7 @@ def main() -> None:
     pub.add_argument("run_id")
     pub.set_defaults(func=cmd_publish)
     sub.add_parser("refresh-token").set_defaults(func=cmd_refresh)
+    sub.add_parser("check", help="test the Instagram token and account ID").set_defaults(func=cmd_check)
     args = p.parse_args()
     args.func(args)
 

@@ -3,10 +3,10 @@
 Requires an Instagram Business account (stories cannot be published to Creator accounts).
 
 Env vars:
-  IG_ACCESS_TOKEN   long-lived access token with content-publish permission
+  IG_ACCESS_TOKEN   access token with content-publish permission
   IG_USER_ID        the Instagram professional account ID
-  IG_API_HOST       graph.instagram.com (Instagram Login, default) or graph.facebook.com
-                    (if you connect the account through a Facebook Page)
+  IG_API_HOST       graph.instagram.com for "Instagram Login" tokens (start with IG, the default),
+                    graph.facebook.com for "Unified login" / "Facebook login" tokens (start with EAA)
   IG_API_VERSION    default v25.0
 """
 from __future__ import annotations
@@ -85,6 +85,11 @@ def post_image(image_url: str, caption: str) -> str:
 def post_story(image_url: str) -> str:
     c = _call("POST", f"{os.environ['IG_USER_ID']}/media", image_url=image_url, media_type="STORIES")
     return _publish(c["id"])
+
+
+def whoami() -> dict:
+    """Check the token and account ID without posting anything."""
+    return _call("GET", os.environ["IG_USER_ID"], fields="id,username")
 
 
 def refresh_token() -> str:

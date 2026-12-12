@@ -46,6 +46,10 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Check Instagram connection
+        if: env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
+        run: python -m autopost.main check
+
       - name: Generate copy and images
         id: gen
         shell: bash  # -eo pipefail: a failed generation fails the step
