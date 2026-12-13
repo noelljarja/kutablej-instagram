@@ -101,3 +101,10 @@ llm:
   claude_effort: "medium"
 
 history_window: 12
+
+# When to post. The workflow wakes every hour and posts only if the latest of these
+# times (local time in `timezone`, summer time handled) has no post yet.
+schedule:
+  timezone: "Europe/Tirane"
+  times_local: ["02:17", "08:17", "14:17", "20:17"]
+  min_gap_hours: 3   # never post twice within this many hours (after a late catch-up)

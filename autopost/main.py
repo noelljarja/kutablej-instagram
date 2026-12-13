@@ -8,6 +8,8 @@
       Prints a refreshed long-lived Instagram token (Instagram Login tokens only).
   python -m autopost.main check
       Tests the Instagram token and account ID without posting.
+  python -m autopost.main due
+      Prints true/false: does the latest posting slot still need a post?
 """
 from __future__ import annotations
 
@@ -21,7 +23,7 @@ from pathlib import Path
 import yaml
 
 from . import content as content_mod
-from . import hosting, instagram, render, site
+from . import hosting, instagram, render, schedule, site
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
@@ -114,6 +116,12 @@ def cmd_check(_args) -> None:
           f"via {instagram.api_host()}")
 
 
+def cmd_due(_args) -> None:
+    due, why = schedule.is_due(datetime.now(timezone.utc), load_history(), load_cfg())
+    print(why, file=sys.stderr)
+    print("true" if due else "false")
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -126,6 +134,7 @@ def main() -> None:
     pub.set_defaults(func=cmd_publish)
     sub.add_parser("refresh-token").set_defaults(func=cmd_refresh)
     sub.add_parser("check", help="test the Instagram token and account ID").set_defaults(func=cmd_check)
+    sub.add_parser("due", help="is a post due now?").set_defaults(func=cmd_due)
     args = p.parse_args()
     args.func(args)
 

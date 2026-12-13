@@ -2,10 +2,10 @@ name: Instagram autopost
 
 on:
   schedule:
-    # Every 6 hours at 01:17, 07:17, 13:17, 19:17 UTC
-    # = 02:17 / 08:17 / 14:17 / 20:17 in Albania (CET), and 20:17 the evening before in New York.
-    # Minute 17 avoids GitHub's busy top-of-hour slot, which can delay runs.
-    - cron: "17 1,7,13,19 * * *"
+    # Wake every hour; the "due" step posts only when a posting time from
+    # config.yaml (schedule:) has passed without a post. GitHub drops or delays
+    # scheduled runs, so checking hourly means a missed run costs at most ~1 hour.
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -46,11 +46,21 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Is a post due?
+        id: due
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "Manual run: always post."; echo "due=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          echo "due=$(python -m autopost.main due)" >> "$GITHUB_OUTPUT"
+
       - name: Check Instagram connection
-        if: env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
+        if: steps.due.outputs.due == 'true' && env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
         run: python -m autopost.main check
 
       - name: Generate copy and images
+        if: steps.due.outputs.due == 'true'
         id: gen
         shell: bash  # -eo pipefail: a failed generation fails the step
         run: |
@@ -58,6 +68,7 @@ jobs:
           echo "run_id=$id" >> "$GITHUB_OUTPUT"
 
       - name: Keep a copy of the post as a build artifact
+        if: steps.gen.outputs.run_id != ''
         uses: actions/upload-artifact@v6
         with:
           name: post-${{ steps.gen.outputs.run_id }}
@@ -65,7 +76,7 @@ jobs:
           retention-days: 30
 
       - name: Commit images (only when hosting on GitHub)
-        if: env.IMAGE_HOST == 'github'
+        if: steps.gen.outputs.run_id != '' && env.IMAGE_HOST == 'github'
         run: |
           git config user.name "kutablej-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -83,7 +94,7 @@ jobs:
           sleep 20  # give raw.githubusercontent.com a moment
 
       - name: Publish to Instagram (feed post + story)
-        if: env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
+        if: steps.gen.outputs.run_id != '' && env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
         run: python -m autopost.main publish "${{ steps.gen.outputs.run_id }}"
 
       - name: Save post history

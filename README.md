@@ -16,7 +16,7 @@ autopost/llm.py             Gemini (default, free) or Claude
 autopost/render.py          image design
 autopost/hosting.py         puts images at a public URL (Instagram requires one)
 autopost/instagram.py       publishing + token refresh
-.github/workflows/          the 6-hour schedule + monthly token refresh
+.github/workflows/          hourly check (posts every 6 h) + token refresh
 state/history.json          log of everything posted (written by the workflow)
 examples/                   sample output
 ```
@@ -69,6 +69,10 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 ### 5. Test, then let it run
 - *Actions → Instagram autopost → Run workflow* with **dry run** ticked: it generates the post and attaches the images and caption as a downloadable artifact, without publishing. Check the Albanian, the design and the claims.
 - Run it again without dry run to publish for real. After that the schedule takes over.
+
+### How the schedule works
+
+GitHub starts scheduled workflows on a best-effort basis: runs can be late, or skipped entirely. So the workflow wakes **every hour** (minute 23). The first step, `python -m autopost.main due`, checks `state/history.json` and posts only when the latest posting time in `config.yaml` → `schedule:` (02:17 / 08:17 / 14:17 / 20:17 Albania time by default) has no post yet. Most hourly runs finish in under a minute, posting nothing. If GitHub skips a run, the next one catches up, and `min_gap_hours` keeps a late catch-up from landing right before the next post. Manual runs (Run workflow) always post.
 - If a run fails (expired token, Instagram error), GitHub emails you. The run log shows Instagram's error message.
 
 ## Before going live: edit `config.yaml`
@@ -91,6 +95,6 @@ python -m autopost.main publish <run_id>      # needs the IG_* and hosting env v
 - **Instagram limits:** the API allows 100 published posts per 24 hours; this uses 8 (4 posts + 4 stories).
 - **Stories posted via the API cannot carry link stickers.** The story shows the URL and handle as text. For clickable story links, add a sticker by hand now and then, or save a "Shop" highlight.
 - **Deals go stale.** A deal post quotes the price at the moment it was made and always says prices can change. Stories vanish after 24 hours, but feed posts stay, so treat deal posts as a snapshot.
-- **Posting 4 times a day** is a lot for a new account. If engagement per post drops, change the cron to `17 7,19 * * *` (twice a day) in the workflow. More reach comes from replying to comments, Reels, and collaborations with Albanian creators than from post volume alone.
+- **Posting 4 times a day** is a lot for a new account. If engagement per post drops, set `times_local: ["08:17", "20:17"]` (twice a day) under `schedule:` in `config.yaml`. More reach comes from replying to comments, Reels, and collaborations with Albanian creators than from post volume alone.
 - **Hashtags:** Instagram now allows only 5 per post (reported from December 2025), so captions use the 3 core tags plus the 2 most relevant ones the AI picks. Change `hashtags.max` in `config.yaml` if this changes.
 - The Inter font is bundled under the SIL Open Font License (`assets/fonts/OFL.txt`).
