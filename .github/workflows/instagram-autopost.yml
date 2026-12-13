@@ -12,6 +12,10 @@ on:
         description: "Generate only, do not publish to Instagram"
         type: boolean
         default: false
+      only_if_due:
+        description: "Post only if a posting time has no post yet (for external hourly timers)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -50,7 +54,7 @@ jobs:
         id: due
         shell: bash
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.only_if_due }}" != "true" ]; then
             echo "Manual run: always post."; echo "due=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "due=$(python -m autopost.main due)" >> "$GITHUB_OUTPUT"
