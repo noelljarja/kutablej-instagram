@@ -143,5 +143,32 @@
     "feed_id": "17997460134077953",
     "story_id": "18217847722367248",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-13-2148",
+    "status": "published",
+    "layout": "search",
+    "theme": "category_spotlight",
+    "headline_sq": "24 705 produkte bukurie në një vend",
+    "headline_en": "24,705 beauty products in one place",
+    "subline_sq": "Kërko parfum, kremra dhe produkte kujdesi në dhjetëra dyqane online shqiptare.",
+    "search_query": "serum fytyre",
+    "caption": "Po kërkon parfumin e preferuar apo produkte cilësore për lëkurën? Te Ku ta blej? gjen 24 705 produkte në kategorinë Bukuri & Kujdes personal nga dyqanet online shqiptare.\n\nKërko një herë, krahaso çmimet mes dyqaneve dhe kurse kohë e para. Blerjen e bën gjithmonë direkt te dyqani përkatës.\n\nKliko në linkun në bio dhe zbulo ofertat te kutablej.com! ✨\n\nLooking for your favorite fragrance or skincare routine? Explore 24 705 products in the Beauty & Personal Care category across Albanian online shops at Ku ta blej? Compare prices and buy directly from the retailer. Head to the link in bio!",
+    "hashtags": [
+      "#blejonline",
+      "#dyqanonline",
+      "#krahasocmimet",
+      "#tirana"
+    ],
+    "story_headline_sq": "24 705 produkte bukurie bashkë",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "291 293",
+      "shops": "160"
+    },
+    "deal": null,
+    "feed_id": "18137065054838746",
+    "story_id": "18121604668815702",
+    "errors": []
   }
 ]
