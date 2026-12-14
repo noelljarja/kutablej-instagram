@@ -170,5 +170,32 @@
     "feed_id": "18137065054838746",
     "story_id": "18121604668815702",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-14-0130",
+    "status": "published",
+    "layout": "dark",
+    "theme": "shop_owners",
+    "headline_sq": "Ke një dyqan online? Shtoje falas",
+    "headline_en": "Have an online shop? List it here",
+    "subline_sq": "Ndihmo blerësit të gjejnë produktet e tua mes 173 dyqaneve partnere.",
+    "search_query": "pallto dimri",
+    "caption": "Ke një dyqan online në Shqipëri, Kosovë, Maqedoni të Veriut apo në diasporë? Bëji produktet e tua të dukshme për blerësit që kërkojnë çdo ditë. 🛍️\n\nNë Ku ta blej? numërohen tashmë 173 dyqane dhe mbi 301 890 produkte. Përfshirja e dyqanit tënd është falas dhe blerësit shkojnë drejtpërdrejt në faqen tënde për të porositur. Mjafton të klikosh te \"Sugjero një dyqan\".\n\nBëhu pjesë duke vizituar linkun në bio në kutablej.com!\n\nDo you run an online shop in Albania, Kosovo, North Macedonia, or the diaspora? Get your products discovered by shoppers searching in one place. Ku ta blej? already indexes 173 shops and over 301 890 products. Listing is completely free. Visit the link in bio to suggest your shop today!",
+    "hashtags": [
+      "#dyqanonline",
+      "#blejonline",
+      "#shqiptaret",
+      "#diaspora"
+    ],
+    "story_headline_sq": "Ke një dyqan online?",
+    "story_cta": "Sugjero dyqanin tënd",
+    "stats": {
+      "products": "301 890",
+      "shops": "173"
+    },
+    "deal": null,
+    "feed_id": "18121152614274735",
+    "story_id": "18114111803293318",
+    "errors": []
   }
 ]
