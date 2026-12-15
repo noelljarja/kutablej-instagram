@@ -366,5 +366,32 @@
     "feed_id": "18140617621632311",
     "story_id": "18086743817741695",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-15-1930",
+    "status": "published",
+    "layout": "dark",
+    "theme": "search_hook",
+    "headline_sq": "Ku ta blej një aparat kafeje?",
+    "headline_en": "Where to buy a coffee machine?",
+    "subline_sq": "Kërko mes 182 dyqaneve online dhe krahaso çmimet menjëherë.",
+    "search_query": "aparat kafeje",
+    "caption": "Ku ta blej një aparat kafeje? Përgjigjja është pikërisht te emri: kërkoje te kutablej.com. ☕\n\nNë vend që të kontrollosh faqe më faqe, mjafton një kërkim i vetëm për të krahasuar çmimet dhe modelet në 182 dyqane online shqiptare. Gjen ofertën më të përshtatshme dhe blerjen e kryen direkt te dyqani.\n\nProvoje falas te linku në bio!\n\nLooking for where to buy a coffee machine? The answer is simple: search on kutablej.com. 🔍\n\nInstead of browsing shops one by one, search once to compare prices and options across 182 Albanian online stores. Find the best offer and buy directly from the retailer.\n\nTap the link in bio to start searching!",
+    "hashtags": [
+      "#krahasocmimet",
+      "#blejonline",
+      "#dyqanonline",
+      "#shqip"
+    ],
+    "story_headline_sq": "Ku ta blej? Kërko këtu!",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "319 858",
+      "shops": "182"
+    },
+    "deal": null,
+    "feed_id": "18135105220831812",
+    "story_id": "17893379817624939",
+    "errors": []
   }
 ]
