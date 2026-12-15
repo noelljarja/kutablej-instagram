@@ -339,5 +339,32 @@
     "feed_id": "18392418493231197",
     "story_id": "18474509173191931",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-15-1330",
+    "status": "published",
+    "layout": "search",
+    "theme": "shop_owners",
+    "headline_sq": "Ndihmo blerësit të gjejnë dyqanin tënd",
+    "headline_en": "Help shoppers find your online shop",
+    "subline_sq": "Sugjero dyqanin tënd dhe bëhu pjesë e 179 dyqaneve në platformë.",
+    "search_query": "xhup dimri",
+    "caption": "Shesësh produkte online në Shqipëri, Kosovë, Maqedoni të Veriut apo në diasporë? 🛍️\n\nÇdo ditë, blerësit kërkojnë mes më shumë se 313 783 produkteve dhe 179 dyqaneve në kutablej.com për të gjetur atë që u duhet dhe për të krahasuar çmimet. Kur gjejnë produktin tënd, ata kalojnë direkt te faqja jote për ta blerë.\n\nPërfshirja në motorin tonë të kërkimit është falas. Mjafton të klikosh te opsioni \"Sugjero një dyqan\" në sajt dhe të na dërgosh faqen tënde.\n\nZbulo më shumë te linku në bio!\n\nDo you run an online store in Albania, Kosovo, North Macedonia, or the diaspora? 🔍\n\nShoppers search over 313,783 products across 179 stores on kutablej.com to compare prices and buy directly from your shop. Listing is free—head to the link in bio and submit your shop via \"Sugjero një dyqan\".",
+    "hashtags": [
+      "#dyqanonline",
+      "#blejonline",
+      "#shqip",
+      "#diaspora"
+    ],
+    "story_headline_sq": "Shto dyqanin tënd online",
+    "story_cta": "Sugjero një dyqan",
+    "stats": {
+      "products": "313 783",
+      "shops": "179"
+    },
+    "deal": null,
+    "feed_id": "18140617621632311",
+    "story_id": "18086743817741695",
+    "errors": []
   }
 ]
