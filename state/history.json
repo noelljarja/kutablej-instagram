@@ -478,5 +478,39 @@
     "feed_id": "18037676966885729",
     "story_id": "17963411844266550",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-16-1930",
+    "status": "published",
+    "layout": "deal",
+    "theme": "deal_spotlight",
+    "headline_sq": "Triko Springfield me 50% zbritje",
+    "headline_en": "Springfield Men's Sweater at 50% Off",
+    "subline_sq": "Gjeje te Fashion Group Albania përmes kërkimit në kutablej.com",
+    "search_query": "triko springfield",
+    "caption": "Një ofertë e veçantë e listuar në kutablej.com: Triko për meshkuj, Springfield me 50% zbritje te Fashion Group Albania, nga 2990 Lekë në vetëm 1500 Lekë. 🏷️ Kërko dhe krahaso çmimet në qindra dyqane online shqiptare përpara se të blesh. Blerjen e kryen drejtpërdrejt te dyqani përkatës. Çmimet mund të ndryshojnë. Zbuloje te linku në bio.\n\nA highlighted deal on kutablej.com: Triko për meshkuj, Springfield at 50% off on Fashion Group Albania, from 2990 Lekë to 1500 Lekë. Search and compare prices across online shops before you buy. You buy directly from the store. Prices can change. Check the link in bio.",
+    "hashtags": [
+      "#oferta Sunday: wait, just #oferta",
+      "#zbritje",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Triko Springfield me 50% zbritje",
+    "story_cta": "Shihe në kutablej.com",
+    "stats": {
+      "products": "331 777",
+      "shops": "182"
+    },
+    "deal": {
+      "name": "Triko për meshkuj, Springfield",
+      "price": "1500 Lekë",
+      "old_price": "2990 Lekë",
+      "discount": 50,
+      "shop": "Fashion Group Albania",
+      "image_url": "https://storage.googleapis.com/fga-public/2026/08/420249b8-883433411-400x600.jpg"
+    },
+    "feed_id": "17870726427676052",
+    "story_id": "18215054494368669",
+    "errors": []
   }
 ]
