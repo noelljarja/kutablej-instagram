@@ -566,5 +566,31 @@
     "feed_id": "18102449855395155",
     "story_id": "18104617802408327",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-17-1330",
+    "status": "published",
+    "layout": "search",
+    "theme": "question_engagement",
+    "headline_sq": "Cilin dyqan dëshiron të shtojmë?",
+    "headline_en": "Which shop should we add next?",
+    "subline_sq": "Aktualisht krahasojmë mbi 347 000 produkte në 184 dyqane.",
+    "search_query": "airfryer",
+    "caption": "Kemi mbledhur mbi 347 000 produkte nga 184 dyqane online në Shqipëri, Kosovë, Maqedoni të Veriut e diasporë, por lista jonë vazhdon të zgjerohet. 🛒\n\nCili është ai dyqan online ku blen shpesh dhe do të doje ta shihje të listuar në Ku ta blej? Na e shkruaj emrin në komente!\n\nKërko produkte dhe krahaso çmimet falas në kutablej.com – linku ndodhet në bio.\n\nWe have gathered over 347,000 products from 184 online shops across Albania, Kosovo, North Macedonia, and the diaspora, and we are constantly expanding. Which online shop would you like us to index next? Tell us in the comments! Search and compare prices for free via the link in our bio.",
+    "hashtags": [
+      "#blejonline",
+      "#dyqanonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Cilin dyqan të shtojmë?",
+    "story_cta": "Kërko në bio",
+    "stats": {
+      "products": "347 362",
+      "shops": "184"
+    },
+    "deal": null,
+    "feed_id": "18658115656053019",
+    "story_id": "17921885025265735",
+    "errors": []
   }
 ]
