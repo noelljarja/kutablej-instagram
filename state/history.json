@@ -539,5 +539,32 @@
     "feed_id": "18080732000466776",
     "story_id": "18078424037593776",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-17-0730",
+    "status": "published",
+    "layout": "dark",
+    "theme": "one_search_many_shops",
+    "headline_sq": "344 002 produkte me një kërkim",
+    "headline_en": "344,002 products in one search",
+    "subline_sq": "Krahaso çmimet mes 184 dyqaneve online shqiptare pa humbur kohë.",
+    "search_query": "pallto dimri",
+    "caption": "Nuk ka nevojë të hapësh dhjetëra faqe interneti për të gjetur çmimin më të mirë. Me vetëm një kërkim në kutablej.com, shfleton mbi 344 002 produkte nga 184 dyqane online shqiptare. 🔍\n\nKrahasoni çmimet, shikoni ofertat dhe blini direkt te dyqani përkatës. Plotësisht falas dhe pa humbur kohë. Çmimet mund të ndryshojnë te shitësi.\n\nGjeje produktin që kërkon te linku në bio.\n\nNo need to open dozens of browser tabs to find the best price. With just one search on kutablej.com, explore over 344 002 products across 184 Albanian online shops. Compare prices, spot deals, and buy directly from the store.\n\nCheck out the link in bio to start searching.",
+    "hashtags": [
+      "#krahasocmimet",
+      "#blejonline",
+      "#dyqanonline",
+      "#shqip"
+    ],
+    "story_headline_sq": "Një kërkim, 184 dyqane",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "344 002",
+      "shops": "184"
+    },
+    "deal": null,
+    "feed_id": "18102449855395155",
+    "story_id": "18104617802408327",
+    "errors": []
   }
 ]
