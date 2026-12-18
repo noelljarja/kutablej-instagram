@@ -1,0 +1,28 @@
+{
+  "theme": "deal_spotlight",
+  "headline_sq": "Kabllo me 40% zbritje",
+  "headline_en": "Cable with 40% discount",
+  "subline_sq": "Nga 44,5 € në 26,5 € te Gjirafa50 në kutablej.com",
+  "search_query": "kabllo",
+  "caption": "Një tjetër mundësi e dalluar në kutablej.com 🔍: Kabllo vjen me 40% zbritje te dyqani Gjirafa50, nga 44,5 € në 26,5 €.\n\nNë Ku ta blej? krahasoni çmimet mes 185 dyqaneve online shqiptare me vetëm një kërkim dhe blini drejtpërdrejt te dyqani përkatës. Çmimet mund të ndryshojnë në varësi të stokut. Gjeni linkun në bio!\n\nAnother deal spotted on kutablej.com: Kabllo is currently discounted by 40% at Gjirafa50, down from 44,5 € to 26,5 €. Search across 185 online shops in one place and buy directly from the store. Prices can change. Check the link in bio!",
+  "hashtags": [
+    "#oferta",
+    "#zbritje",
+    "#blejonline",
+    "#krahasocmimet"
+  ],
+  "story_headline_sq": "40% zbritje te Gjirafa50",
+  "story_cta": "Shihe ofertën në bio",
+  "stats": {
+    "products": "359 937",
+    "shops": "185"
+  },
+  "deal": {
+    "name": "Kabllo",
+    "price": "26,5 €",
+    "old_price": "44,5 €",
+    "discount": 40,
+    "shop": "Gjirafa50",
+    "image_url": "https://gjirafa50.com/Themes/Gjirafa50/Content/images/metatag-image-2.png"
+  }
+}
