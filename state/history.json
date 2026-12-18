@@ -707,5 +707,32 @@
     "feed_id": "18117721490625436",
     "story_id": "18037250684857482",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-18-1930",
+    "status": "published",
+    "layout": "search",
+    "theme": "search_hook",
+    "headline_sq": "Ku ta blej një air fryer?",
+    "headline_en": "Where do I buy an air fryer?",
+    "subline_sq": "Krahaso çmimet në 185 dyqane online shqiptare.",
+    "search_query": "air fryer",
+    "caption": "Sa herë kërkon diçka për shtëpinë, pyetja mbetet e njëjtë: ku ta blej me çmimin më të mirë? Përgjigjja është te vetë emri: kutablej.com. 🔍\n\nNë vend që të kontrollosh dhjetëra faqe me radhë, kërko një herë dhe krahaso ofertat nga 185 dyqane online shqiptare në Shqipëri, Kosovë, Maqedoni të Veriut e diasporë. Zgjedh ofertën më të mirë dhe blen drejtpërdrejt te dyqani. Çmimet mund të ndryshojnë.\n\nKërko produktin që dëshiron përmes linkut në bio te kutablej.com!\n\nWhenever you wonder where to find the best deal on everyday products, the answer is in our name: kutablej.com.\n\nInstead of checking dozens of websites separately, search once to compare prices across 185 Albanian online shops in Albania, Kosovo, North Macedonia, and the diaspora. Compare easily and buy straight from the seller. Prices and availability can change.\n\nStart your search via the link in bio at kutablej.com!",
+    "hashtags": [
+      "#krahasocmimet",
+      "#blejonline",
+      "#dyqanonline",
+      "#oferta"
+    ],
+    "story_headline_sq": "Gjej çmimin më të mirë",
+    "story_cta": "Kërko te kutablej.com",
+    "stats": {
+      "products": "320 444",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18219751534363442",
+    "story_id": "17970711269982099",
+    "errors": []
   }
 ]
