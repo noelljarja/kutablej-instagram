@@ -760,5 +760,39 @@
     "feed_id": "17944002126420312",
     "story_id": "18651851179003674",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-19-0730",
+    "status": "published",
+    "layout": "deal",
+    "theme": "deal_spotlight",
+    "headline_sq": "Atlete ECLYPER me 50% zbritje",
+    "headline_en": "ECLYPER sneakers at 50% off",
+    "subline_sq": "Nga 5190 Lekë në 2600 Lekë te Fashion Group Albania",
+    "search_query": "atlete eclyper",
+    "caption": "Zbritje e gjetur në kutablej.com: Atlete, ECLYPER nga 5190 Lekë në vetëm 2600 Lekë (50% ulje) në dyqanin Fashion Group Albania. 👟\\n\\nKërko, krahaso çmimet në mbi 186 dyqane online shqiptare dhe bli direkt te shitësi. Çmimet mund të ndryshojnë.\\n\\nGjej ofertën te linku në bio!\\n\\nDeal spotted on kutablej.com: Atlete, ECLYPER down from 5190 Lekë to 2600 Lekë (50% off) at Fashion Group Albania. Search, compare prices across 186 online shops, and buy directly from the retailer. Prices may change. Find the link in bio!",
+    "hashtags": [
+      "#oferta",
+      "#zbritje",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Atlete me 50% zbritje",
+    "story_cta": "Shiko ofertën",
+    "stats": {
+      "products": "323 463",
+      "shops": "186"
+    },
+    "deal": {
+      "name": "Atlete, ECLYPER",
+      "price": "2600 Lekë",
+      "old_price": "5190 Lekë",
+      "discount": 50,
+      "shop": "Fashion Group Albania",
+      "image_url": "https://storage.googleapis.com/fga-public/2023/07/388ceae8-b365la000bcc4002-400x267.jpg"
+    },
+    "feed_id": "18151841443499937",
+    "story_id": "18094484930251745",
+    "errors": []
   }
 ]
