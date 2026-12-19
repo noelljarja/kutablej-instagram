@@ -821,5 +821,32 @@
     "feed_id": "18113376815570155",
     "story_id": "17998462446099536",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-19-1930",
+    "status": "published",
+    "layout": "dark",
+    "theme": "category_spotlight",
+    "headline_sq": "41 587 produkte te Veshje & Modë",
+    "headline_en": "41,587 products in Clothing & Fashion",
+    "subline_sq": "Krahaso çmimet dhe zbritjet nga dyqanet online shqiptare në një vend.",
+    "search_query": "xhaketë dimri",
+    "caption": "Nga xhaketat e dimrit e deri te aksesorët më të fundit: te kategoria Veshje & Modë në kutablej.com gjeni 41 587 produkte nga dyqane të ndryshme online shqiptare.\n\nKërkoni me një klikim, krahasoni çmimet dhe zgjidhni ofertën më të mirë. Blerjen e bëni direkt te dyqani përkatës. Platforma është 100% pa pagesë. Çmimet dhe disponueshmëria mund të ndryshojnë.\n\nProvo kërkimin tani te linku në bio.\n\nLooking for clothes and accessories? In the Clothing & Fashion category on kutablej.com, you can compare 41,587 products across Albanian online stores. Buy directly from the shop.\n\nCheck the link in bio to start searching.",
+    "hashtags": [
+      "#blejonline",
+      "#dyqanonline",
+      "#krahasocmimet",
+      "#shqip"
+    ],
+    "story_headline_sq": "41 587 produkte mode",
+    "story_cta": "Kërko në bio",
+    "stats": {
+      "products": "336 722",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18464083333134807",
+    "story_id": "18089069429355560",
+    "errors": []
   }
 ]
