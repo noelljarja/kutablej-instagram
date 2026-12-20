@@ -911,7 +911,6 @@
     "errors": []
   },
   {
-<<<<<<< Updated upstream
     "run_id": "2026-12-20-1330",
     "status": "published",
     "layout": "dark",
@@ -921,22 +920,10 @@
     "subline_sq": "Krahaso kozmetikën dhe parfumet nga dyqanet online shqiptare.",
     "search_query": "krem fytyre",
     "caption": "Nga parfumet e preferuara te kremi për fytyrën dhe kozmetika: në kategorinë Bukuri & Kujdes personal në kutablej.com gjen 29 785 produkte. Kërko një herë, krahaso çmimet dhe blij direkt në dyqanin përkatës.\n\nFrom favorite perfumes to skincare and cosmetics: find 29 785 products under Beauty & Personal Care on kutablej.com. Search once, compare prices, and buy directly from the shop.\n\nGjej produktin tënd te linku në bio. 💄",
-=======
-    "run_id": "2026-12-20-1335",
-    "status": "generated",
-    "layout": "dark",
-    "theme": "question_engagement",
-    "headline_sq": "Çfarë dhurate po kërkon këtë fundvit?",
-    "headline_en": "What gift are you looking for?",
-    "subline_sq": "Kërko menjëherë mes 347 061 produkteve nga 185 dyqane online.",
-    "search_query": "set dhuratash",
-    "caption": "Fundviti po afron dhe gjetja e dhuratës ideale shpesh merr shumë kohë. 🎁 Çfarë po kërkon të blesh këto ditë për të afërmit apo për vete? Shkruaje në koment dhe le ta kërkojmë së bashku mes 347 061 produkteve nga 185 dyqane shqiptare online.\n\nNë kutablej.com krahason ofertat në një vend dhe blerjen e kryen direkt te dyqani. Çmimet mund të ndryshojnë në çdo moment te shitësi. Gjej produktin tënd përmes linkut në bio!\n\nThe holidays are approaching and finding the right gift takes time. What are you searching for these days? Let us know in the comments! Compare prices across 347 061 products from 185 online shops and buy directly from the merchant. Prices may vary over time. Visit the link in bio to search on kutablej.com.",
->>>>>>> Stashed changes
     "hashtags": [
       "#blejonline",
       "#dyqanonline",
       "#krahasocmimet",
-<<<<<<< Updated upstream
       "#shqip"
     ],
     "story_headline_sq": "29 785 produkte për bukuri",
@@ -949,16 +936,5 @@
     "feed_id": "18112257257217213",
     "story_id": "18115816925224147",
     "errors": []
-=======
-      "#oferta"
-    ],
-    "story_headline_sq": "Çfarë po kërkon për festa?",
-    "story_cta": "Kërko në kutablej.com",
-    "stats": {
-      "products": "347 061",
-      "shops": "185"
-    },
-    "deal": null
->>>>>>> Stashed changes
   }
 ]

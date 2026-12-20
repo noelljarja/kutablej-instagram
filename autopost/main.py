@@ -8,8 +8,10 @@
       Prints a refreshed long-lived Instagram token (Instagram Login tokens only).
   python -m autopost.main check
       Tests the Instagram token and account ID without posting.
-  python -m autopost.main due
+  python -m autopost.main due [--history FILE]
       Prints true/false: does the latest posting slot still need a post?
+  python -m autopost.main merge-history FILE
+      Merges a saved copy of this run's history into state/history.json.
 """
 from __future__ import annotations
 
@@ -116,8 +118,22 @@ def cmd_check(_args) -> None:
           f"via {instagram.api_host()}")
 
 
-def cmd_due(_args) -> None:
-    due, why = schedule.is_due(datetime.now(timezone.utc), load_history(), load_cfg())
+def cmd_merge_history(args) -> None:
+    """Add this run's entries (from a saved copy) to the freshly pulled history.
+
+    Used instead of a git merge, which can leave conflict markers in the JSON."""
+    mine = json.loads(Path(args.mine).read_text(encoding="utf-8"))
+    merged = {h["run_id"]: h for h in load_history()}
+    for h in mine:
+        if h.get("run_id") not in merged or h.get("feed_id") or h.get("story_id") \
+                or merged[h["run_id"]].get("status") == "generated":
+            merged[h["run_id"]] = h
+    save_history(sorted(merged.values(), key=lambda h: h.get("run_id", "")))
+
+
+def cmd_due(args) -> None:
+    history = json.loads(Path(args.history).read_text(encoding="utf-8")) if args.history else load_history()
+    due, why = schedule.is_due(datetime.now(timezone.utc), history, load_cfg())
     print(why, file=sys.stderr)
     print("true" if due else "false")
 
@@ -134,7 +150,12 @@ def main() -> None:
     pub.set_defaults(func=cmd_publish)
     sub.add_parser("refresh-token").set_defaults(func=cmd_refresh)
     sub.add_parser("check", help="test the Instagram token and account ID").set_defaults(func=cmd_check)
-    sub.add_parser("due", help="is a post due now?").set_defaults(func=cmd_due)
+    mh = sub.add_parser("merge-history", help="merge a saved history copy into state/history.json")
+    mh.add_argument("mine")
+    mh.set_defaults(func=cmd_merge_history)
+    d = sub.add_parser("due", help="is a post due now?")
+    d.add_argument("--history", help="read this history file instead of state/history.json")
+    d.set_defaults(func=cmd_due)
     args = p.parse_args()
     args.func(args)
 
