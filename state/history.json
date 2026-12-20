@@ -875,5 +875,39 @@
     "feed_id": "17970043440239096",
     "story_id": "17951972658086023",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-20-0730",
+    "status": "published",
+    "layout": "deal",
+    "theme": "deal_spotlight",
+    "headline_sq": "Set tualeti me 42% zbritje",
+    "headline_en": "Bathroom vanity set 42% off",
+    "subline_sq": "Nga 46 500 Lekë në 26 900 Lekë te Sinani",
+    "search_query": "set tualeti",
+    "caption": "Set tualeti në ofertë te dyqani Sinani ka zbritur nga 46 500 Lekë në 26 900 Lekë (-42%). 🛁\n\nNë kutablej.com kërkon një herë në dhjetëra dyqane online shqiptare dhe krahason çmimet përpara se të blesh. Blerjen e bën gjithmonë drejtpërdrejt te dyqani. Çmimet mund të ndryshojnë.\n\nZbulo më shumë produkte në linkun në bio!\n\nSet tualeti në ofertë at Sinani is currently down from 46 500 Lekë to 26 900 Lekë (42% off).\n\nKu ta blej? lets you compare prices across Albanian online stores in one search, then buy directly from the shop. Prices can change. Check out more via the link in bio!",
+    "hashtags": [
+      "#oferta",
+      "#zbritje",
+      "#blejonline",
+      "#tirana"
+    ],
+    "story_headline_sq": "Set tualeti me 42% zbritje",
+    "story_cta": "Shikoje në bio",
+    "stats": {
+      "products": "339 739",
+      "shops": "185"
+    },
+    "deal": {
+      "name": "Set tualeti në ofertë",
+      "price": "26 900 Lekë",
+      "old_price": "46 500 Lekë",
+      "discount": 42,
+      "shop": "Sinani",
+      "image_url": "https://cdn.shopify.com/s/files/1/0692/5608/5818/files/OfertaOver60cm34781.png?v=1797076423"
+    },
+    "feed_id": "18131072143917309",
+    "story_id": "18113094977322227",
+    "errors": []
   }
 ]
