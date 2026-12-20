@@ -936,5 +936,31 @@
     "feed_id": "18112257257217213",
     "story_id": "18115816925224147",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-20-1930",
+    "status": "published",
+    "layout": "search",
+    "theme": "question_engagement",
+    "headline_sq": "Cilin dyqan online të shtojmë?",
+    "headline_en": "Which online shop should we add?",
+    "subline_sq": "Kemi 185 dyqane shqiptare. Shkruaj në koment të preferuarin tënd.",
+    "search_query": "smartwatch",
+    "caption": "Kemi mbledhur 185 dyqane online nga Shqipëria, Kosova, Maqedonia e Veriut dhe diaspora në kutablej.com, por lista po rritet çdo ditë. 🔍\n\nCili është ai dyqan online ku blen shpesh dhe do doje ta shihje në kërkimet tona? Bëji tag ose shkruaj emrin në koment! 👇\n\nNë kutablej.com kërkon mbi 350 089 produkte me një klikim, krahason çmimet dhe blen direkt te dyqani. Vizito linkun në bio për të kërkuar falas.\n\nWe have brought together 185 online shops from Albania, Kosovo, North Macedonia, and the diaspora on kutablej.com, but we want to expand even further.\n\nWhich favorite online store would you like to see in our search? Tag them or drop their name in the comments!\n\nSearch over 350 089 products in one place, compare prices, and buy directly from the shop. Tap the link in bio to search for free.",
+    "hashtags": [
+      "#dyqanonline",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Cilin dyqan të shtojmë?",
+    "story_cta": "Tregoje në koment",
+    "stats": {
+      "products": "350 089",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18151630504686722",
+    "story_id": "18008478231036591",
+    "errors": []
   }
 ]
