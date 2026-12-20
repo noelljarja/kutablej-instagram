@@ -848,5 +848,32 @@
     "feed_id": "18464083333134807",
     "story_id": "18089069429355560",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-20-0130",
+    "status": "published",
+    "layout": "search",
+    "theme": "search_hook",
+    "headline_sq": "Ku ta blej një ekspres kafeje?",
+    "headline_en": "Where to buy a coffee machine?",
+    "subline_sq": "Kërko dhe krahaso çmimet në dyqanet shqiptare.",
+    "search_query": "ekspres kafeje",
+    "caption": "Pyetja është e thjeshtë: \"Ku ta blej një ekspres kafeje me çmimin më të mirë?\" Përgjigjen e gjen te kutablej.com! ☕\n\nMe një kërkim të vetëm krahason ofertat nga 185 dyqane online shqiptare në Shqipëri, Kosovë, Maqedoni të Veriut, Mal të Zi e diasporë. Ti nuk blen te ne, por ne të dërgojmë direkt te dyqani përkatës. Çmimet mund të ndryshojnë, prandaj me kutablej.com kontrollon lehtësisht opsionet më të favorshme para se të blesh. 🔍\n\nKliko linkun në bio dhe kërko çdo produkt në sekonda!\n\nAsking yourself where to buy a coffee machine at the best price? Find the answer instantly on kutablej.com!\n\nSearch once and compare prices across 185 Albanian online shops. Prices can change, so check shop details directly on kutablej.com. Click the link in bio to start searching!",
+    "hashtags": [
+      "#krahasocmimet",
+      "#blejonline",
+      "#dyqanonline",
+      "#albania"
+    ],
+    "story_headline_sq": "Ku ta blej më lirë?",
+    "story_cta": "Kërko te linku në bio",
+    "stats": {
+      "products": "336 828",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "17970043440239096",
+    "story_id": "17951972658086023",
+    "errors": []
   }
 ]
