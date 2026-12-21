@@ -962,5 +962,31 @@
     "feed_id": "18151630504686722",
     "story_id": "18008478231036591",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-21-0130",
+    "status": "published",
+    "layout": "dark",
+    "theme": "shop_owners",
+    "headline_sq": "Shto dyqanin tënd në platformë",
+    "headline_en": "List your online shop with us",
+    "subline_sq": "Ndihmo mijëra blerës të gjejnë ofertat dhe produktet e tua falas.",
+    "search_query": "ora dore",
+    "caption": "Shitjet online rriten kur blerësit të gjejnë shpejt. Aktualisht mbi 350 120 produkte nga 185 dyqane kërkohen çdo ditë në kutablej.com nga Shqipëria, Kosova, Maqedonia e Veriut, Mali i Zi dhe diaspora.\n\nNëse ke një dyqan online dhe dëshiron që klientët të zbulojnë katalogun tënd duke krahasuar çmimet me një kërkim të vetëm, sugjero dyqanin tënd krejt falas. Blerësit kërkojnë te ne dhe blejnë drejtpërdrejt te dyqani yt. Kliko te linku në bio dhe zgjidh 'Sugjero një dyqan'. 📲\n\nOnline visibility brings more customers. With over 350 120 products from 185 shops searched on kutablej.com across Albania, Kosovo, North Macedonia, Montenegro and the diaspora, your store belongs here too. Suggest your online shop for free and let shoppers discover your products to buy directly from your website. Click the link in bio to suggest your shop.",
+    "hashtags": [
+      "#dyqanonline",
+      "#blejonline",
+      "#shoponline"
+    ],
+    "story_headline_sq": "Shto dyqanin tënd falas",
+    "story_cta": "Sugjero dyqanin",
+    "stats": {
+      "products": "350 120",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18409477501203418",
+    "story_id": "18500656969109277",
+    "errors": []
   }
 ]
