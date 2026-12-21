@@ -988,5 +988,32 @@
     "feed_id": "18409477501203418",
     "story_id": "18500656969109277",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-21-0730",
+    "status": "published",
+    "layout": "search",
+    "theme": "category_spotlight",
+    "headline_sq": "44 155 produkte te Elektronikë",
+    "headline_en": "44,155 products in Electronics",
+    "subline_sq": "Krahaso çmimet në dhjetëra dyqane online me vetëm një kërkim të thjeshtë.",
+    "search_query": "kufje bluetooth",
+    "caption": "Po kërkon kufje, laptop, celular apo pajisje të tjera teknologjike? Në kategorinë Elektronikë në kutablej.com gjen 44 155 produkte nga dyqane online shqiptare.\n\nKërko një herë, krahaso ofertat dhe çmimet në një vend dhe bli direkt nga dyqani ku gjendet produkti. Çmimet dhe disponueshmëria mund të ndryshojnë në faqet përkatëse.\n\nKliko linkun në bio dhe gjej ofertën më të mirë! 🎧\n\nLooking for headphones, a laptop, phone, or tech gadgets? Browse 44 155 products in the Electronics category on kutablej.com across Albanian online shops. Compare prices and shop directly from the store.\n\nClick the link in bio to explore!",
+    "hashtags": [
+      "#krahasocmimet",
+      "#dyqanonline",
+      "#blejonline",
+      "#shqip"
+    ],
+    "story_headline_sq": "44 155 produkte elektronike",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "351 838",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18130692715977457",
+    "story_id": "18097092635230181",
+    "errors": []
   }
 ]
