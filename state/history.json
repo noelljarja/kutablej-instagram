@@ -1042,5 +1042,32 @@
     "feed_id": "18106387040648355",
     "story_id": "17919170049475258",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-21-1930",
+    "status": "published",
+    "layout": "search",
+    "theme": "question_engagement",
+    "headline_sq": "Çfarë po kërkon të blesh sot?",
+    "headline_en": "What are you looking to buy today?",
+    "subline_sq": "Mbi 359 858 produkte në 185 dyqane online shqiptare.",
+    "search_query": "ora dore",
+    "caption": "Çfarë produkti po kërkon këto ditë dhe ku po e gjen më vështirë? Na trego në komente dhe të ndihmojmë ta gjesh më shpejt!\n\nNë kutablej.com kërkon menjëherë nëpër 359 858 produkte nga 185 dyqane online shqiptare. Krahasoni çmimet e ofertat në një vend dhe blini direkt te dyqani përkatës. Çmimet mund të ndryshojnë.\n\nKërko falas te linku në bio!\n\nWhat product are you searching for these days? Let us know in the comments and we'll help you track it down.\n\nSearch 359,858 products from 185 Albanian online shops in one place, compare prices, and buy directly from the store. Prices can change. Explore via the link in bio!",
+    "hashtags": [
+      "#blejonline",
+      "#dyqanonline",
+      "#krahasocmimet",
+      "#shqip"
+    ],
+    "story_headline_sq": "Çfarë po kërkon të blesh?",
+    "story_cta": "Kërko në bio",
+    "stats": {
+      "products": "359 858",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18197631133404171",
+    "story_id": "18115792343640946",
+    "errors": []
   }
 ]
