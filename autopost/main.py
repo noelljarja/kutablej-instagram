@@ -26,7 +26,7 @@ import yaml
 from PIL import Image
 
 from . import content as content_mod
-from . import holiday, hosting, instagram, music, render, schedule, site, video
+from . import holiday, hosting, instagram, render, schedule, site
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
@@ -89,6 +89,7 @@ def cmd_generate(args) -> str:
 def make_reel(out: Path, history: list[dict]) -> dict:
     """Holiday video: carol music + snow over the story design, and a 9:16 cover that shows
     the whole feed design in the profile grid."""
+    from . import music, video   # numpy/ffmpeg only needed for holiday reels
     carol = music.pick(history)
     wav = out / "music.wav"
     seconds = music.render(carol, wav, seed=len(history))

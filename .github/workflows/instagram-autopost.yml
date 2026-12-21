@@ -66,6 +66,10 @@ jobs:
         if: steps.due.outputs.due == 'true' && env.IG_ACCESS_TOKEN != '' && inputs.dry_run != true
         run: python -m autopost.main check
 
+      - name: Make sure ffmpeg is available (holiday reels)
+        if: steps.due.outputs.due == 'true'
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
       - name: Generate copy and images
         if: steps.due.outputs.due == 'true'
         id: gen
