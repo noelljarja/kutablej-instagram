@@ -3,6 +3,8 @@ Ku ta blej? visual style: Inter, ink/orange barcode logo, blue search button,
 light canvas, dark rounded hero card (as on the website)."""
 from __future__ import annotations
 
+import math
+import random
 from functools import lru_cache
 from pathlib import Path
 
@@ -93,10 +95,12 @@ def barcode(img, x, y, h, c, bars_color):
     return 93 * s
 
 
-def logo(img, xy, c, h=56, on_dark=False):
+def logo(img, xy, c, h=56, on_dark=False, hat=False):
     x, y = xy
     ink = c["white"] if on_dark else c["ink"]
     w = barcode(img, x, y, h, c, ink)
+    if hat:
+        santa_hat(img, x, y, h)
     f = font("Bold", int(h * 0.82))
     d = ImageDraw.Draw(img)
     d.text((x + w + h * 0.3, y + h / 2), "Ku ta blej?", font=f, fill=ink, anchor="lm")
@@ -147,23 +151,153 @@ def footer(img, y, c, cfg, on_dark=False, center=False):
         d.text((W - M, y + 64), "Linku në bio  →", font=f2, fill=sub, anchor="rm")
 
 
+# ---------------------------------------------------------------- holiday decor
+FESTIVE = {"red": (214, 40, 57), "gold": (242, 179, 61), "green": (30, 140, 90), "frost": (201, 214, 232)}
+
+
+def light_positions(W, y, depth, story):
+    """Bulbs on a garland draped in swags across the top. Returns [(x, y, colour)]."""
+    swags = 3 if story else 4
+    n_per = 6 if story else 5
+    cols = ["red", "gold", "green", "blue", "orange"]
+    out, k = [], 0
+    for s_ in range(swags):
+        x0, x1 = W * s_ / swags, W * (s_ + 1) / swags
+        for i in range(n_per):
+            t = (i + 0.5) / n_per
+            out.append((x0 + (x1 - x0) * t, y + depth * 4 * t * (1 - t), cols[k % len(cols)]))
+            k += 1
+    return out
+
+
+def _colour(c, name):
+    return FESTIVE.get(name) or c[name]
+
+
+def lights(img, c, story, glow=None, on_dark=False):
+    """Garland of lights along the top edge. glow: per-bulb brightness 0..1 (for the video)."""
+    W = img.width
+    y, depth = (70, 70) if story else (6, 30)
+    pos = light_positions(W, y, depth, story)
+    swags = 3 if story else 4
+    d = ImageDraw.Draw(img)
+    wire = (60, 66, 60) if not story else (70, 76, 70)
+    for s_ in range(swags):
+        x0, x1 = W * s_ / swags, W * (s_ + 1) / swags
+        pts = [(x0 + (x1 - x0) * t / 40, y + depth * 4 * (t / 40) * (1 - t / 40)) for t in range(41)]
+        d.line(pts, fill=wire, width=4 if story else 3, joint="curve")
+    r = 15 if story else 11
+    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    for i, (x, by, name) in enumerate(pos):
+        g = 1.0 if glow is None else glow[i]
+        col = _colour(c, name)
+        cy = by + r * 1.6
+        for rr, a in (((r * 3.2, 38), (r * 2.2, 60)) if on_dark else ((r * 2.4, 22), (r * 1.7, 40))):
+            hd.ellipse((x - rr, cy - rr, x + rr, cy + rr), fill=(*col, int(a * g)))
+    img.alpha_composite(halo)
+    d = ImageDraw.Draw(img)
+    for i, (x, by, name) in enumerate(pos):
+        g = 1.0 if glow is None else glow[i]
+        col = tuple(int(v * (0.55 + 0.45 * g)) for v in _colour(c, name))
+        d.rectangle((x - r * 0.45, by - 2, x + r * 0.45, by + r * 0.7), fill=(90, 96, 90))   # socket
+        d.ellipse((x - r * 0.8, by + r * 0.5, x + r * 0.8, by + r * 2.7), fill=col)
+        d.ellipse((x - r * 0.35, by + r * 0.9, x - r * 0.05, by + r * 1.5), fill=(255, 255, 255, 170))
+    return pos
+
+
+def flake(d, x, y, r, fill, width=3):
+    for k in range(6):
+        a = math.pi / 3 * k + math.pi / 2
+        ex, ey = x + r * math.cos(a), y + r * math.sin(a)
+        d.line((x, y, ex, ey), fill=fill, width=width)
+        for t in (0.55,):
+            mx, my = x + r * t * math.cos(a), y + r * t * math.sin(a)
+            for da in (-0.7, 0.7):
+                d.line((mx, my, mx + r * 0.3 * math.cos(a + da), my + r * 0.3 * math.sin(a + da)), fill=fill,
+                       width=max(1, width - 1))
+
+
+def snow(img, box, seed, n, colour, big=0):
+    """Static snow dots (and a few big flakes) inside box."""
+    rnd = random.Random(seed)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    x0, y0, x1, y1 = box
+    for _ in range(n):
+        x, y, r = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.uniform(2, 6)
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(*colour, rnd.randint(90, 200)))
+    for i in range(big):
+        side = x0 + rnd.uniform(25, 60) if i % 2 == 0 else x1 - rnd.uniform(25, 60)
+        flake(d, side, rnd.uniform(y0 + 40, y1 - 40), rnd.uniform(14, 22), (*colour, 150), width=3)
+    img.alpha_composite(layer)
+
+
+def santa_hat(img, x, y, h):
+    """A small Santa hat sitting on the top-left of the logo barcode (x, y = logo top-left, h = logo height)."""
+    d = ImageDraw.Draw(img)
+    s = h / 60
+    red, white = FESTIVE["red"], (255, 255, 255)
+    base_l, base_r, base_y = x - 6 * s, x + 46 * s, y + 4 * s
+    d.polygon([(base_l, base_y), (base_r, base_y), (x + 34 * s, y - 30 * s), (x + 58 * s, y - 22 * s),
+               (x + 22 * s, y - 40 * s)], fill=red)
+    d.rounded_rectangle((base_l - 4 * s, base_y - 9 * s, base_r + 4 * s, base_y + 5 * s), radius=7 * s, fill=white)
+    d.ellipse((x + 52 * s, y - 30 * s, x + 66 * s, y - 16 * s), fill=white)
+
+
+def star(d, cx, cy, r, fill):
+    pts = []
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        rr = r if k % 2 == 0 else r * 0.45
+        pts.append((cx + rr * math.cos(a), cy + rr * math.sin(a)))
+    d.polygon(pts, fill=fill)
+
+
+def greeting_chip(img, text, xy, h=64, anchor="right"):
+    """Red pill with a gold star and the greeting. xy = right edge (or centre) and vertical centre."""
+    d = ImageDraw.Draw(img)
+    f = font("Bold", int(h * 0.48))
+    tw = d.textlength(text, font=f)
+    w = tw + h * 1.55
+    x, yc = xy
+    x0 = x - w if anchor == "right" else x - w / 2
+    d.rounded_rectangle((x0, yc - h / 2, x0 + w, yc + h / 2), radius=h / 2, fill=FESTIVE["red"])
+    star(d, x0 + h * 0.55, yc, h * 0.25, FESTIVE["gold"])
+    d.text((x0 + h * 0.95, yc), text, font=f, fill=(255, 255, 255), anchor="lm")
+    return (x0, yc - h / 2, x0 + w, yc + h / 2)
+
+
 def stats_line(post) -> str:
     s = post.stats or {}
     return f"{s.get('products')} produkte nga {s.get('shops')} dyqane" if s.get("products") else ""
 
 
 # ---------------------------------------------------------------- layouts
-def _search(post, cfg, size, story):
+def _search(post, cfg, size, story, greeting=None):
     c = palette(cfg)
     W, H = size
     img = Image.new("RGBA", size, (*c["canvas"], 255))
     d = ImageDraw.Draw(img)
     top = 250 if story else M
-    logo(img, (M, top), c, h=60 if story else 54)
+    if greeting:
+        lights(img, c, story)
+        top += 0 if story else 20
+    logo(img, (M, top), c, h=60 if story else 54, hat=bool(greeting))
+    if greeting:
+        greeting_chip(img, greeting, (W - M, top + (30 if story else 27)), h=66 if story else 58)
 
     card_top = top + (150 if story else 130)
     card_bot = H - (520 if story else 345)
     d.rounded_rectangle((M - 24, card_top, W - M + 24, card_bot), radius=48, fill=c["ink"])
+    if greeting:
+        card = Image.new("RGBA", size, (0, 0, 0, 0))
+        snow(card, (M - 24, card_top + 10, W - M + 24, card_bot - 10), 11, 45, (255, 255, 255), big=0)
+        mask = Image.new("L", size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle((M - 24, card_top, W - M + 24, card_bot), radius=48, fill=255)
+        card.putalpha(ImageChops.multiply(card.getchannel("A"), mask))
+        img.alpha_composite(card)
+        d = ImageDraw.Draw(img)
     inner = W - 2 * M - 40
     x = M + 20
     y = card_top + 70
@@ -187,14 +321,19 @@ def _search(post, cfg, size, story):
     return img
 
 
-def _deal(post, cfg, size, story, product_img):
+def _deal(post, cfg, size, story, product_img, greeting=None):
     c = palette(cfg)
     W, H = size
     deal = post.deal or {}
     img = Image.new("RGBA", size, (*c["canvas"], 255))
     d = ImageDraw.Draw(img)
     top = 250 if story else M
-    logo(img, (M, top), c, h=60 if story else 54)
+    if greeting:
+        lights(img, c, story)
+        top += 0 if story else 20
+    logo(img, (M, top), c, h=60 if story else 54, hat=bool(greeting))
+    if greeting:
+        greeting_chip(img, greeting, (W - M, top + (30 if story else 27)), h=66 if story else 58)
 
     y = top + (150 if story else 120)
     f, lines = fit(d, post.story_headline_sq if story else post.headline_sq, "Bold", W - 2 * M, 200,
@@ -250,18 +389,27 @@ def _deal(post, cfg, size, story, product_img):
     return img
 
 
-def _dark(post, cfg, size, story):
+def _dark(post, cfg, size, story, greeting=None):
     c = palette(cfg)
     W, H = size
     img = Image.new("RGBA", size, (*c["ink"], 255))
     d = ImageDraw.Draw(img)
     top = 250 if story else M
+    if greeting:
+        snow(img, (0, 0, W, H), 5, 140 if story else 100, (255, 255, 255), big=6 if story else 4)
+        lights(img, c, story, on_dark=True)
+        top += 70 if story else 60
+        if story:
+            greeting_chip(img, greeting, (W / 2, 215), h=66, anchor="center")
+        d = ImageDraw.Draw(img)
     # Hero: big logo barcode, scanner line running edge to edge
-    bh = 420 if story else 330
+    bh = (420 if story else 330) - (0 if not greeting else (20 if story else 40))
     bw = 93 * bh / 68
     by = top + (40 if story else 10)
     bx = (W - bw) / 2
     barcode(img, bx, by, bh, c, c["white"])
+    if greeting:
+        santa_hat(img, bx + bh * 0.03, by, bh * 0.42)
     d.rounded_rectangle((0, by + 32 * bh / 68, W, by + 36 * bh / 68), radius=4, fill=c["orange"])
 
     y = by + bh + (110 if story else 70)
@@ -279,6 +427,8 @@ def _dark(post, cfg, size, story):
         chip(d, ((W - w) / 2, H - 560), post.story_cta, fb, c["blue"], c["white"], pad=(55, 26))
     else:
         logo(img, (M, H - 270), c, h=50, on_dark=True)
+        if greeting:
+            greeting_chip(img, greeting, (W - M, H - 245), h=54)
     footer(img, H - (330 if story else 150), c, cfg, on_dark=True, center=story)
     return img
 
@@ -286,16 +436,17 @@ def _dark(post, cfg, size, story):
 LAYOUTS = ("search", "dark", "deal")
 
 
-def render(post, cfg, out: Path, layout: str, product_img=None) -> tuple[Path, Path]:
+def render(post, cfg, out: Path, layout: str, product_img=None, greeting: str | None = None) -> tuple[Path, Path]:
+    """greeting: holiday mode on, with this text on the red ribbon chip."""
     out.mkdir(parents=True, exist_ok=True)
     paths = []
     for name, size, story in (("feed", FEED, False), ("story", STORY, True)):
         if layout == "deal":
-            img = _deal(post, cfg, size, story, product_img)
+            img = _deal(post, cfg, size, story, product_img, greeting)
         elif layout == "dark":
-            img = _dark(post, cfg, size, story)
+            img = _dark(post, cfg, size, story, greeting)
         else:
-            img = _search(post, cfg, size, story)
+            img = _search(post, cfg, size, story, greeting)
         p = out / f"{name}.jpg"
         img.convert("RGB").save(p, quality=92)
         paths.append(p)
