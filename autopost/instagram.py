@@ -68,14 +68,15 @@ def _call(method: str, path: str, **params) -> dict:
     return data
 
 
-def _wait_ready(container_id: str, timeout_s: int = 300) -> None:
+def _wait_ready(container_id: str, timeout_s: int = 600) -> None:
     deadline = time.time() + timeout_s
     while time.time() < deadline:
         status = _call("GET", container_id, fields="status_code,status").get("status_code")
         if status == "FINISHED":
             return
         if status in {"ERROR", "EXPIRED"}:
-            raise InstagramError(f"Media container {container_id} failed: {status}")
+            detail = _call("GET", container_id, fields="status").get("status", "")
+            raise InstagramError(f"Media container {container_id} failed: {status} {detail}".strip())
         time.sleep(5)
     raise InstagramError(f"Media container {container_id} not ready after {timeout_s}s")
 
@@ -109,3 +110,24 @@ def refresh_token() -> str:
     if "access_token" not in data:
         raise InstagramError(f"Token refresh failed: {data}")
     return data["access_token"]
+
+
+def _upload_video(media_type: str, mp4, **params) -> str:
+    """Resumable upload: create the container, then send the file bytes straight to Instagram
+    (no public URL needed). Returns the container id."""
+    c = _call("POST", f"{os.environ['IG_USER_ID']}/media", media_type=media_type, upload_type="resumable", **params)
+    data = open(mp4, "rb").read()
+    r = requests.post(c["uri"], data=data, timeout=300, headers={
+        "Authorization": f"OAuth {_token()}", "offset": "0", "file_size": str(len(data))})
+    if r.status_code >= 400:
+        raise InstagramError(f"Video upload -> {r.status_code}: {r.text[:300]}")
+    return c["id"]
+
+
+def post_reel(mp4, caption: str, cover_url: str | None = None) -> str:
+    extra = {"cover_url": cover_url} if cover_url else {}
+    return _publish(_upload_video("REELS", mp4, caption=caption, share_to_feed="true", **extra))
+
+
+def post_video_story(mp4) -> str:
+    return _publish(_upload_video("STORIES", mp4))

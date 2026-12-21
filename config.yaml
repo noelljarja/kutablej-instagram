@@ -88,6 +88,40 @@ hashtags:
   pool: ["#albania", "#tirana", "#prishtina", "#shqiptaret", "#diaspora", "#blejonline",
          "#dyqanonline", "#oferta", "#zbritje", "#shoponline", "#krahasocmimet", "#shqip"]
 
+# Holiday mode: festive design (lights, Santa hat, greeting ribbon, snow), holiday
+# themes in the copy, and the feed post + story published as a short video with a
+# carol (public-domain melodies, synthesised by the bot). Dates are month-day,
+# Albania time; the window may run over New Year. Set enabled: false to switch off,
+# or reels: false to keep the festive images but post them as photos.
+holiday:
+  enabled: true
+  start: "12-01"
+  end: "01-07"
+  reels: true
+  hashtags: ["#krishtlindje", "#vitiiri", "#dhurata", "#festat", "#gezuarfestat"]
+  themes:
+    - id: deal_spotlight
+      weight: 3
+      brief: "Feature the real discounted product given below as a holiday deal or gift idea: product, shop, price, old price. Quote prices exactly."
+    - id: gift_ideas
+      weight: 3
+      brief: "Gift ideas from one category in the live list (use its real product count): who it's for, and that you can compare prices across shops."
+    - id: gift_search_hook
+      weight: 2
+      brief: "'Ku ta blej ...?' with a concrete gift (perfume, headphones, toy, watch...): search it once on kutablej.com."
+    - id: last_minute
+      weight: 1
+      brief: "Last-minute gifts and holiday shopping without running between shops: one search across all shops."
+    - id: party_ready
+      weight: 1
+      brief: "Getting ready for the holiday dinner / New Year's Eve: outfits, decorations, kitchen, drinks equipment."
+    - id: diaspora_gifts
+      weight: 1
+      brief: "Albanians abroad coming home or sending gifts to family: find what you need from shops in Albania and Kosovo."
+    - id: holiday_question
+      weight: 1
+      brief: "Ask followers what gift they are looking for this year, to get comments. Warm, festive."
+
 # Which AI writes the copy.
 #   gemini: Google Gemini API free tier. Needs the GEMINI_API_KEY secret
 #           (free key from aistudio.google.com).

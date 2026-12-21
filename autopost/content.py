@@ -7,7 +7,7 @@ from dataclasses import dataclass, asdict, field
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
-from . import llm
+from . import holiday, llm
 from .site import SiteData, Deal
 
 SCHEMA = {
@@ -74,9 +74,16 @@ class PostContent:
         return asdict(self)
 
 
-def pick_theme(cfg: dict, history: list[dict], site: SiteData) -> dict:
+def themes_for(cfg: dict, now: datetime | None = None) -> list[dict]:
+    if holiday.active(cfg, now) and cfg["holiday"].get("themes"):
+        return cfg["holiday"]["themes"]
+    return cfg["themes"]
+
+
+def pick_theme(cfg: dict, history: list[dict], site: SiteData, now: datetime | None = None) -> dict:
     recent = {h.get("theme") for h in history[-2:]}
-    themes = [t for t in cfg["themes"] if t["id"] not in recent] or cfg["themes"]
+    all_themes = themes_for(cfg, now)
+    themes = [t for t in all_themes if t["id"] not in recent] or all_themes
     if not site.deals:
         themes = [t for t in themes if t["id"] != "deal_spotlight"] or themes
     return random.choices(themes, weights=[t.get("weight", 1) for t in themes])[0]
@@ -100,7 +107,9 @@ def stats_of(cfg: dict, site: SiteData) -> dict:
 
 def generate(cfg: dict, history: list[dict], site: SiteData, now: datetime | None = None) -> PostContent:
     now = now or datetime.now(timezone.utc)
-    theme = pick_theme(cfg, history, site)
+    theme = pick_theme(cfg, history, site, now)
+    festive = holiday.active(cfg, now)
+    pool = cfg["hashtags"]["pool"] + (cfg["holiday"].get("hashtags", []) if festive else [])
     deal = pick_deal(site, history) if theme["id"] == "deal_spotlight" else None
     stats = stats_of(cfg, site)
     b = cfg["brand"]
@@ -117,8 +126,11 @@ def generate(cfg: dict, history: list[dict], site: SiteData, now: datetime | Non
         f"Now in Albania: {now.astimezone(ZoneInfo('Europe/Tirane')):%A %d %B %Y, %H:%M}.\n"
         f"Live data from the site right now: {json.dumps(live, ensure_ascii=False)}\n"
         + (f"Deal to feature: {json.dumps(deal.to_dict(), ensure_ascii=False)}\n" if deal else "")
+        + (f"Holiday season: {holiday.stage(now)['brief']} The image already shows the greeting "
+           f"'{holiday.stage(now)['greeting']}', so the headline should not repeat it. Give the caption a "
+           "festive feel, but keep it about searching and comparing on the site.\n" if festive else "")
         + f"Theme for this post: {theme['id']}: {theme['brief']}\n"
-        f"Hashtag ideas (pick at most 4): {' '.join(cfg['hashtags']['pool'])}\n\n"
+        f"Hashtag ideas (pick at most 4{', include one holiday tag' if festive else ''}): {' '.join(pool)}\n\n"
         f"Recent posts (do not repeat their headlines or openings):\n{json.dumps(recent, ensure_ascii=False, indent=1)}\n\n"
         "Write one feed post and one matching story."
     )

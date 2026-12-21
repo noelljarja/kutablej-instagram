@@ -23,9 +23,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+from PIL import Image
 
 from . import content as content_mod
-from . import hosting, instagram, render, schedule, site
+from . import holiday, hosting, instagram, music, render, schedule, site, video
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS = ROOT / "posts"
@@ -66,40 +67,81 @@ def cmd_generate(args) -> str:
         last = next((h.get("layout") for h in reversed(history) if h.get("layout") != "deal"), "dark")
         layout = args.layout if args.layout in ("search", "dark") else ("search" if last == "dark" else "dark")
     product_img = site.download_image(post.deal.get("image_url")) if post.deal else None
-    render.render(post, cfg, out, layout, product_img)
+    festive = holiday.active(cfg)
+    greeting = holiday.stage()["greeting"] if festive else None
+    render.render(post, cfg, out, layout, product_img, greeting=greeting)
+    extra = {"format": "image"}
+    if festive and cfg["holiday"].get("reels", True):
+        try:
+            extra = make_reel(out, history)
+        except Exception as e:  # keep the photo post if the video can't be made
+            print(f"Reel not made, posting photos instead: {e}", file=sys.stderr)
     caption = post.full_caption(cfg["hashtags"]["core"], cfg["hashtags"].get("max", 5))
     (out / "caption.txt").write_text(caption, encoding="utf-8")
     (out / "content.json").write_text(json.dumps(post.to_dict(), ensure_ascii=False, indent=2), encoding="utf-8")
 
-    history.append({"run_id": run_id, "status": "generated", "layout": layout, **post.to_dict()})
+    history.append({"run_id": run_id, "status": "generated", "layout": layout, **extra, **post.to_dict()})
     save_history(history)
     print(run_id)
     return run_id
 
 
+def make_reel(out: Path, history: list[dict]) -> dict:
+    """Holiday video: carol music + snow over the story design, and a 9:16 cover that shows
+    the whole feed design in the profile grid."""
+    carol = music.pick(history)
+    wav = out / "music.wav"
+    seconds = music.render(carol, wav, seed=len(history))
+    video.make(out / "story.jpg", wav, out / "reel.mp4", seconds)
+    wav.unlink()
+    feed = Image.open(out / "feed.jpg").convert("RGB")
+    cover = Image.new("RGB", render.STORY, feed.getpixel((feed.width // 2, feed.height - 5)))
+    cover.paste(feed, (0, (render.STORY[1] - feed.height) // 2))
+    cover.save(out / "cover.jpg", quality=92)
+    print(f"Reel made with '{music.CAROLS[carol]['title']}' ({seconds:.1f} s)", file=sys.stderr)
+    return {"format": "reel", "music": carol}
+
+
 def cmd_publish(args) -> None:
     out = POSTS / args.run_id
     caption = (out / "caption.txt").read_text(encoding="utf-8")
-    urls = hosting.publish_files([out / "feed.jpg", out / "story.jpg"], args.run_id)
+    reel = out / "reel.mp4"
+    files = [out / "feed.jpg", out / "story.jpg"] + ([out / "cover.jpg"] if (out / "cover.jpg").exists() else [])
+    urls = hosting.publish_files(files, args.run_id)
     print("Image URLs:", urls, file=sys.stderr)
 
-    result = {"feed_id": None, "story_id": None, "errors": []}
-    try:
-        result["feed_id"] = instagram.post_image(urls["feed"], caption)
-    except Exception as e:  # keep going so the story still goes out
-        result["errors"].append(f"feed: {e}")
-    try:
-        result["story_id"] = instagram.post_story(urls["story"])
-    except Exception as e:
-        result["errors"].append(f"story: {e}")
+    result = {"feed_id": None, "story_id": None, "feed_format": None, "story_format": None, "errors": []}
+    # Holiday reels first; if a video fails, fall back to the photo so the slot isn't lost.
+    if reel.exists():
+        try:
+            result["feed_id"], result["feed_format"] = instagram.post_reel(reel, caption, urls.get("cover")), "reel"
+        except Exception as e:
+            print(f"Reel failed, posting the photo instead: {e}", file=sys.stderr)
+            result["errors"].append(f"reel (photo posted instead): {e}")
+    if not result["feed_id"]:
+        try:
+            result["feed_id"], result["feed_format"] = instagram.post_image(urls["feed"], caption), "image"
+        except Exception as e:  # keep going so the story still goes out
+            result["errors"].append(f"feed: {e}")
+    if reel.exists():
+        try:
+            result["story_id"], result["story_format"] = instagram.post_video_story(reel), "video"
+        except Exception as e:
+            print(f"Video story failed, posting the image story instead: {e}", file=sys.stderr)
+            result["errors"].append(f"video story (image posted instead): {e}")
+    if not result["story_id"]:
+        try:
+            result["story_id"], result["story_format"] = instagram.post_story(urls["story"]), "image"
+        except Exception as e:
+            result["errors"].append(f"story: {e}")
 
     history = load_history()
     for h in history:
         if h.get("run_id") == args.run_id:
-            h.update(status="published" if not result["errors"] else "partial", **result)
+            h.update(status="published" if result["feed_id"] and result["story_id"] else "partial", **result)
     save_history(history)
     print(json.dumps(result, indent=2))
-    if result["errors"]:
+    if not (result["feed_id"] and result["story_id"]):
         sys.exit(1)
 
 

@@ -70,6 +70,14 @@ Create a repository, push this folder, then in *Settings → Secrets and variabl
 - *Actions → Instagram autopost → Run workflow* with **dry run** ticked: it generates the post and attaches the images and caption as a downloadable artifact, without publishing. Check the Albanian, the design and the claims.
 - Run it again without dry run to publish for real. After that the schedule takes over.
 
+### Holiday mode (1 December – 7 January)
+
+During the holidays (`holiday:` in `config.yaml`) the bot switches by itself to a festive version of the same design: a string of lights, a Santa hat on the logo, a red greeting ribbon (Gëzuar Festat! / Gëzuar Krishtlindjet! / Drejt 2027! / Gëzuar 2027!, by date) and snow. The copy uses holiday themes (gift ideas, last-minute gifts, New Year party, gifts for the diaspora).
+
+The feed post goes out as a **Reel** and the story as a **video story**: about 12 s of the design with falling snow and twinkling lights, with an instrumental carol (Jingle Bells, We Wish You a Merry Christmas, Deck the Halls). The melodies are public domain and the bot synthesises the recording itself, so there is no copyright issue. (Instagram's own music library can't be used through the API.) The profile grid shows the feed design as the Reel's cover. If a video upload fails, the bot posts the photo instead, so no slot is lost.
+
+Switch it off with `enabled: false`, or keep the festive look as photos with `reels: false`. Examples: `examples/holiday/`.
+
 ### How the schedule works
 
 GitHub starts scheduled workflows on a best-effort basis: runs can be late, or skipped entirely. So the workflow wakes **every hour** (minute 23). The first step, `python -m autopost.main due`, checks `state/history.json` and posts only when the latest posting time in `config.yaml` → `schedule:` (02:17 / 08:17 / 14:17 / 20:17 Albania time by default) has no post yet. Most hourly runs finish in under a minute, posting nothing. If GitHub skips a run, the next one catches up, and `min_gap_hours` keeps a late catch-up from landing right before the next post. Manual runs (Run workflow) always post.
