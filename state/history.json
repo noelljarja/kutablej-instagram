@@ -1015,5 +1015,32 @@
     "feed_id": "18130692715977457",
     "story_id": "18097092635230181",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-21-1330",
+    "status": "published",
+    "layout": "dark",
+    "theme": "search_hook",
+    "headline_sq": "Ku ta blej një shall leshi?",
+    "headline_en": "Where do I buy a wool scarf?",
+    "subline_sq": "Kërko njëherë te kutablej.com dhe krahaso çmimet mes dyqaneve online.",
+    "search_query": "shall leshi",
+    "caption": "Kur temperaturat bien dhe pyetja e radhës është \"Ku ta blej një shall leshi?\", nuk ke pse humb kohë duke kontrolluar çdo faqe veç e veç.\n\nBëj një kërkim të vetëm në kutablej.com për të gjetur çdo opsion nga dyqanet online në Shqipëri, Kosovë, Maqedoni të Veriut, Mal të Zi dhe te diaspora. Ti krahason çmimet dhe zbritjet në një vend dhe blen direkt te dyqani.\n\nPlatforma është falas për t'u përdorur, por mbaj parasysh se çmimet mund të ndryshojnë, ndaj kontrollo gjithmonë te dyqani. Kliko linkun në bio për të nisur kërkimin.\n\nWhen the weather gets cold and you ask yourself where to find a warm wool scarf, save time by searching across all Albanian online shops at once on kutablej.com.\n\nCheck the link in bio to compare prices and buy directly from the shop.",
+    "hashtags": [
+      "#blejonline",
+      "#dyqanonline",
+      "#krahasocmimet",
+      "#shqip"
+    ],
+    "story_headline_sq": "Ku ta blej një shall leshi?",
+    "story_cta": "Kërko te kutablej.com",
+    "stats": {
+      "products": "359 858",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18106387040648355",
+    "story_id": "17919170049475258",
+    "errors": []
   }
 ]
