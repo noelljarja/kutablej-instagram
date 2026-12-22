@@ -1195,5 +1195,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-22-1331",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "gift_ideas",
+    "headline_sq": "Ide dhuratash për të dashurit",
+    "headline_en": "Gift ideas for your loved ones",
+    "subline_sq": "Krahaso çmimet në 157 dyqane online për festat e fundvitit.",
+    "search_query": "smartwatch",
+    "caption": "Po kërkon dhuratën perfekte për Krishtlindje apo Natën e Vitit të Ri? 🎁 Qoftë një smartwatch, aksesor apo pajisje teknologjike, te kutablej.com kërkon vetëm një herë dhe krahason ofertat në 157 dyqane online shqiptare. Gjej opsionin më të mirë dhe bli direkt te dyqani përkatës. Çmimet mund të ndryshojnë. Zgjidh dhuratat e festave te linku në bio!\n\nLooking for the perfect gift for Christmas or New Year's Eve? Whether it is a smartwatch, accessory, or tech gadget, at kutablej.com you search once and compare prices across 157 Albanian online shops. Find the best deal and buy directly from the store. Prices may change. Find your holiday gifts via the link in bio!",
+    "hashtags": [
+      "#vitiiri",
+      "#dhurata",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Ide dhuratash për festat",
+    "story_cta": "Kërko te linku bio",
+    "stats": {
+      "products": "279 000+",
+      "shops": "157"
+    },
+    "deal": null,
+    "feed_id": "17924789319467999",
+    "story_id": "18106936535654043",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
