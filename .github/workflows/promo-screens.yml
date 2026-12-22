@@ -1,0 +1,33 @@
+name: Promo screenshots (gift helper)
+
+# One-off helper: opens kutablej.com in a phone-sized browser, uses the gift helper and
+# commits the screenshots to promo/chatbot/screens/ (used to build promo videos).
+on:
+  workflow_dispatch:
+    inputs:
+      question:
+        description: "What to ask the gift helper"
+        default: "dhuratë për babain, i pëlqen kafeja, deri 5000 lekë"
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node tools/chat_screens.js promo/chatbot/screens "${{ inputs.question }}"
+      - run: |
+          git config user.name "kutablej-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add promo/chatbot/screens
+          git commit -m "Gift helper screenshots"
+          git pull --rebase -q && git push
