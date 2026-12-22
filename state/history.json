@@ -1157,5 +1157,43 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-22-0730",
+    "status": "published",
+    "layout": "deal",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "deal_spotlight",
+    "headline_sq": "Ide për dhuratë: Gaming me ulje",
+    "headline_en": "Gift idea: Gaming on sale",
+    "subline_sq": "Pajisja për gaming në Gjirafa50 AL kushton 6990 Lekë nga 9646 Lekë",
+    "search_query": "gaming",
+    "caption": "Kërkon dhuratën e përshtatshme për festat e fundvitit apo për Krishtlindje dhe Vitin e Ri? Te Gjirafa50 AL gjen produktin Gaming me 28% zbritje, ku kushton 6990 Lekë (nga 9646 Lekë). Çmimet mund të ndryshojnë, ndaj ia vlen ta kontrollosh paraprakisht.\n\nNëse po kërkon të krahasosh çmimet dhe të gjesh mundësitë më të mira për dhurata mes 185 dyqaneve online në Shqipëri, Kosovë, Maqedoni të Veriut dhe diasporë, bëj një kërkim të vetëm te kutablej.com. Ti blen direkt te dyqani.\n\nKliko te linku në bio për të nisur kërkimin tuaj! 🎁",
+    "hashtags": [
+      "#dhurata",
+      "#vitiiri",
+      "#oferta",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Gaming në ulje festive",
+    "story_cta": "Kërko te kutablej.com",
+    "stats": {
+      "products": "362 262",
+      "shops": "185"
+    },
+    "deal": {
+      "name": "Gaming",
+      "price": "6990 Lekë",
+      "old_price": "9646 Lekë",
+      "discount": 28,
+      "shop": "Gjirafa50 AL",
+      "image_url": "https://gjirafa50.al/Themes/Gjirafa50/Content/images/metatag-image-3.png"
+    },
+    "feed_id": "18123269624005811",
+    "story_id": "18113797478244860",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
