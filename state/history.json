@@ -1226,5 +1226,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-22-1930",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "last_minute",
+    "headline_sq": "Bli dhuratat pa stresin e rrugës",
+    "headline_en": "Shop gifts without the travel stress",
+    "subline_sq": "Gjej gjithçka në një kërkim të vetëm.",
+    "search_query": "set dhurate",
+    "caption": "Mbeten pak ditë deri te festat dhe dyqanet janë plot! Pse të vrasësh mendjen duke vrapuar nga njëri dyqan në tjetrin? 🎄\n\nNë kutablej.com kërkon në 185 dyqane shqiptare nga Shqipëria, Kosova, Maqedonia e Veriut dhe diaspora, gjithçka në një vend. Gjej dhuratën perfekte, krahaso çmimet (mos harro, çmimet mund të ndryshojnë) dhe blini direkt te dyqani.\n\nFillo kërkimin tani te linku në bio. ✨\n\nOnly a few days left until the holidays! Why stress out running from store to store? Search through 185 shops across Albania, Kosovo, North Macedonia, and the diaspora all in one place at kutablej.com. Find the perfect gift, compare prices (please note: prices may change), and buy directly from the store.\n\nStart your search at the link in bio.",
+    "hashtags": [
+      "#festat",
+      "#krishtlindje",
+      "#vitiiri",
+      "#dhurata"
+    ],
+    "story_headline_sq": "Dhuratat gati në pak minuta",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "371 644",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18140460559805071",
+    "story_id": "18114384856923818",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
