@@ -102,9 +102,11 @@ def _mix(out: np.ndarray, sig: np.ndarray, at: int) -> None:
     out[at:end] += sig[:end - at]
 
 
-def render(carol: str, path: Path, seed: int = 0) -> float:
+def render(carol: str, path: Path, seed: int = 0, repeat: int = 1, bpm: float | None = None) -> float:
     """Write the carol as 16-bit stereo WAV. Returns its length in seconds."""
-    c = CAROLS[carol]
+    c = dict(CAROLS[carol])
+    c["melody"], c["chords"] = c["melody"] * repeat, c["chords"] * repeat
+    c["bpm"] = bpm or c["bpm"]
     beat = 60 / c["bpm"]
     total_beats = sum(b for _, b in c["melody"])
     length = total_beats * beat + 1.5
