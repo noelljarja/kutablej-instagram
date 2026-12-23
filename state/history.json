@@ -1257,5 +1257,33 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-23-0130",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "jingle_bells",
+    "theme": "gift_search_hook",
+    "headline_sq": "Ku ta blej një orë dore?",
+    "headline_en": "Where do I buy a watch?",
+    "subline_sq": "Kërko një herë dhe krahaso çmimet në 157 dyqane online.",
+    "search_query": "orë dore",
+    "caption": "Festat po afrojnë me shpejtësi – qoftë për Krishtlindje apo për natën e madhe të Vitit të Ri, një orë dore mbetet gjithmonë një dhuratë e bukur dhe e veçantë. Në vend që të hapësh me dhjetëra faqe interneti veç e veç, kërko direkt në kutablej.com. Krahaso lehtësisht çmimet dhe zbritjet në mbi 157 dyqane online shqiptare dhe zgjidh ofertën më të mirë direkt te dyqani përkatës. Çmimet mund të ndryshojnë. Gjej dhuratën ideale me një klikim në linkun në bio! 🎁\n\nThe holidays are just around the corner—whether for Christmas or the big New Year gift night, a watch is always a timeless gift. Instead of browsing dozens of websites separately, search once on kutablej.com. Compare prices and deals across 157 Albanian online shops and purchase directly from the retailer. Prices may change. Find the perfect gift via the link in bio!",
+    "hashtags": [
+      "#dhurata','#vitiiri','#krishtlindje','#krahasocmimet"
+    ],
+    "story_headline_sq": "Ku ta blesh dhuratën ideale?",
+    "story_cta": "Kërko në kutablej.com",
+    "stats": {
+      "products": "279 000+",
+      "shops": "157"
+    },
+    "deal": null,
+    "feed_id": "18083576504419027",
+    "story_id": "18161400598458046",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
