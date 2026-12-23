@@ -1354,5 +1354,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-23-1931",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "diaspora_gifts",
+    "headline_sq": "Dhurata për familjen nga larg",
+    "headline_en": "Gifts for family back home",
+    "subline_sq": "Kërko në 185 dyqane në Shqipëri e Kosovë dhe krahaso çmimet.",
+    "search_query": "aparat kafeje",
+    "caption": "Vjen në atdhe për festa apo dëshiron të dërgosh një dhuratë për Krishtlindje dhe Vitin e Ri te njerëzit e dashur? 🎁 Nuk ka nevojë të mbash valixhe plot apo të kërkosh me orë nëpër faqe të ndryshme.\n\nNë kutablej.com kërkon menjëherë në 185 dyqane online në Shqipëri e Kosovë mes 376 879 produkteve, krahason çmimet dhe blen direkt te dyqani përkatës. Çmimet mund të ndryshojnë.\n\nGjej dhuratën e përshtatshme me një kërkim të thjeshtë – vizito kutablej.com në linkun në bio!\n\nVisiting home for the holidays or sending a gift to loved ones in Albania and Kosovo for Christmas and New Year? Search across 185 online shops in one place, compare prices, and purchase directly from the store. Prices can change. Find the right gift via the link in bio!",
+    "hashtags": [
+      "#diaspora",
+      "#vitiiri",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Dhurata në atdhe për festat",
+    "story_cta": "Kërko në kutablej.com",
+    "stats": {
+      "products": "376 879",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18123336806053657",
+    "story_id": "18344656588259189",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
