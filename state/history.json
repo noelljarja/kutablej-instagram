@@ -1416,5 +1416,43 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-24-0730",
+    "status": "published",
+    "layout": "deal",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "deal_spotlight",
+    "headline_sq": "Oferta festive për shtëpinë tënde",
+    "headline_en": "Festive deals for your home",
+    "subline_sq": "Mobilje tualeti Oxana me 35% ulje te dyqani Sinani.",
+    "search_query": "mobilje tualeti",
+    "caption": "Gëzuar Krishtlindjet! Ndërsa shijojmë këtë ditë të ngrohtë me familjen, përgatitjet për Vitin e Ri 2027 vazhdojnë. Nëse po kërkon të rinovosh shtëpinë apo të gjesh ide të mira për festat, hidhi një sy kësaj oferte: Mobilje tualeti Oxana te dyqani Sinani është me ulje nga 154 000 Lekë në 100 000 Lekë (35% zbritje).\n\nNë kutablej.com mund të krahasosh çmimet për mbi 385 908 produkte nga 185 dyqane online në një vend të vetëm. Çmimet mund të ndryshojnë. Zgjidh dyqanin me ofertën më të mirë duke klikuar në linkun në bio!\n\nMerry Christmas! As we celebrate with loved ones, preparations for New Year 2027 are right around the corner. If you are refreshing your home, check out this deal: Oxana bathroom furniture at Sinani shop is reduced from 154 000 Lekë to 100 000 Lekë (35% off). Compare prices across 185 online shops on kutablej.com. Prices may change. Find the link in bio!",
+    "hashtags": [
+      "#krishtlindje",
+      "#vitiiri",
+      "#zbritje",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Zbritje festive për shtëpinë",
+    "story_cta": "Kërko në bio",
+    "stats": {
+      "products": "385 908",
+      "shops": "185"
+    },
+    "deal": {
+      "name": "Mobilje tualeti Oxana",
+      "price": "100 000 Lekë",
+      "old_price": "154 000 Lekë",
+      "discount": 35,
+      "shop": "Sinani",
+      "image_url": "https://cdn.shopify.com/s/files/1/0692/5608/5818/products/oxa_15987625-c727-4f6e-ade8-a2cd302e5643.jpg?v=1681973392"
+    },
+    "feed_id": "18039413519882098",
+    "story_id": "18117079097190167",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
