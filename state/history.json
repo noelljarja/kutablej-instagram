@@ -1544,5 +1544,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-25-0731",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "party_ready",
+    "headline_sq": "Dekori dhe pajisjet për tryezën festive",
+    "headline_en": "Decor and essentials for your festive table",
+    "subline_sq": "Krahaso çmimet në 157 dyqane online përpara se të blesh.",
+    "search_query": "set gotash vere",
+    "caption": "Gëzuar Krishtlindjet nga Ku ta blej! Ju urojmë një ditë të ngrohtë dhe plot gëzim me më të dashurit tuaj. Ndërsa shijojmë festën sot, përgatitjet për natën e Vitit të Ri 2027 janë vetëm pak ditë larg. Nga gotat festive dhe takëmet te dekori i tryezës dhe veshjet elegante, kërko në mbi 279 000 produkte nga 157 dyqane online në një vend të vetëm. Krahaso çmimet me një kërkim dhe bli direkt te dyqani përkatës. Çmimet mund të ndryshojnë. Gjej gjithçka që të duhet përmes linkut në bio në kutablej.com! ✨\n\nMerry Christmas from Ku ta blej! Wishing you a warm day with your loved ones. As we celebrate today, preparations for New Year's Eve 2027 are right around the corner. From festive dinnerware and glasses to decor and party outfits, search over 279,000+ products across 157 online shops in one place. Compare prices with a single search and shop directly from the store. Prices can change. Get ready via the link in bio at kutablej.com!",
+    "hashtags": [
+      "#krishtlindje",
+      "#vitiiri",
+      "#krahasocmimet",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Gati për Vitin e Ri",
+    "story_cta": "Kërko te kutablej.com",
+    "stats": {
+      "products": "279 000+",
+      "shops": "157"
+    },
+    "deal": null,
+    "feed_id": "18156396739658147",
+    "story_id": "17963282541275740",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
