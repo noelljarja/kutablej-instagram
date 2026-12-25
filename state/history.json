@@ -1613,5 +1613,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-25-1930",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "jingle_bells",
+    "theme": "gift_search_hook",
+    "headline_sq": "Ku ta blej një parfum?",
+    "headline_en": "Where do I buy a perfume?",
+    "subline_sq": "Kërko një herë dhe krahaso çmimet në dyqanet online.",
+    "search_query": "parfum",
+    "caption": "Gëzuar Krishtlindjet nga ekipi i Ku ta blej! 🎄 Shpresojmë të kaloni çaste të ngrohta sonte pranë familjes. Ndërsa festojmë, përgatitjet për dhuratat e Vitit të Ri 2027 janë hapi tjetër.\n\nNëse po pyesni 'Ku ta blej një parfum?', nuk keni pse kontrolloni dhjetëra faqe veç e veç. Në kutablej.com kërkoni një herë dhe krahasoni ofertat nga dyqanet online shqiptare. Blerjen e bëni direkt te dyqani përkatës. Çmimet dhe disponueshmëria mund të ndryshojnë.\n\nZbuloni dhuratat ideale te linku në bio!\n\nMerry Christmas from the Ku ta blej team! We hope you have a wonderful evening with your loved ones. As celebrations continue, getting ready for New Year 2027 gifts is next.\n\nSearching for the right perfume? Instead of checking dozens of websites, search once on kutablej.com and compare prices across Albanian online shops. You buy directly from the store. Prices and availability may change.\n\nFind your holiday gifts via the link in bio!",
+    "hashtags": [
+      "#krishtlindje",
+      "#dhurata",
+      "#krahasocmimet",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Gjej dhuratën e përsosur",
+    "story_cta": "Kërko në bio",
+    "stats": {
+      "products": "401 671",
+      "shops": "187"
+    },
+    "deal": null,
+    "feed_id": "17909298915607466",
+    "story_id": "18134055574894125",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
