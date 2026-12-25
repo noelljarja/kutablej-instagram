@@ -1575,5 +1575,43 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-25-1330",
+    "status": "published",
+    "layout": "deal",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "deal_spotlight",
+    "headline_sq": "Vaskë Boul-FS me 44% zbritje",
+    "headline_en": "Boul-FS bathtub at 44% off",
+    "subline_sq": "Zbulo ofertën nga Sinani dhe krahaso çmimet në kutablej.com.",
+    "search_query": "vaskë boul-fs",
+    "caption": "Gëzuar Krishtlindjet të gjithëve! Ju urojmë paqe, dashuri dhe ngrohtësi pranë njerëzve tuaj më të shtrenjtë. Ndërsa shijojmë këtë ditë festive, përgatitjet dhe dhuratat për Vitin e Ri 2027 janë hapi i radhës.\n\nNëse po mendon për një rinovim në shtëpi para ndërrimit të viteve, ja një ofertë e veçantë e listuar në kutablej.com: Vaskë Boul-FS në dyqanin Sinani për 500 000 Lekë nga 886 000 Lekë (44% zbritje).\n\nKërko një herë dhe krahaso mes mbi 400 000 produkteve nga 187 dyqane online shqiptare. Blerjen e kryen gjithnjë drejtpërdrejt te dyqani. Çmimet mund të ndryshojnë.\n\nZbulo ofertën dhe kërko produktet e tua te linku në bio! 🎄\n\nMerry Christmas to all! Wishing you peace and warmth with your loved ones. As we celebrate today, New Year 2027 preparations and gifts are just around the corner.\n\nIf you are planning home upgrades before the year ends, here is a featured deal found on kutablej.com: Boul-FS bathtub at Sinani for 500 000 Lekë, down from 886 000 Lekë (44% discount).\n\nCompare prices across 187 Albanian online shops in one search and buy directly from the store. Prices can change. Find the link in bio to start searching!",
+    "hashtags": [
+      "#krishtlindje",
+      "#oferta",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Ofertë festive: Vaskë Boul-FS",
+    "story_cta": "Shikoje në bio",
+    "stats": {
+      "products": "400 538",
+      "shops": "187"
+    },
+    "deal": {
+      "name": "Vaskë Boul-FS",
+      "price": "500 000 Lekë",
+      "old_price": "886 000 Lekë",
+      "discount": 44,
+      "shop": "Sinani",
+      "image_url": "https://cdn.shopify.com/s/files/1/0692/5608/5818/files/sc_PNG_8b6c31c2-7a88-456f-b00c-17f4ee06243b.jpg?v=1763030875"
+    },
+    "feed_id": "17949613068379494",
+    "story_id": "18123796319018103",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
