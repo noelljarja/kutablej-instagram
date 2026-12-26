@@ -1706,5 +1706,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-26-1323",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "holiday_question",
+    "headline_sq": "Çfarë dhurate po kërkoni këtë vit?",
+    "headline_en": "What gift are you looking for?",
+    "subline_sq": "Krahasoni çmimet në 187 dyqane online për festat.",
+    "search_query": "ore inteligjente",
+    "caption": "Gëzuar Krishtlindjet! Pas këtyre çasteve të bukura pranë familjes, mendja shkon te përgatitjet dhe dhuratat për Vitin e Ri 2027.\n\nNa tregoni në komente: çfarë dhurate keni në plan të zgjidhni këtë fundvit? Një orë, një libër, apo pajisje për shtëpinë? Në kutablej.com kërkoni me një klik mbi 408 849 produkte në 187 dyqane online në Shqipëri, Kosovë, Maqedoni të Veriut e diasporë, krahasoni çmimet dhe blini direkt nga dyqani.\n\nKërkoni dhuratat tuaja te linku në bio! 🎁\n\nMerry Christmas! Following the Christmas festivities, preparations and gift hunting for New Year 2027 are next. What gift are you searching for this season? Share it with us in the comments! Compare prices and search across 187 online stores via the link in bio.",
+    "hashtags": [
+      "#dhurata",
+      "#vitiiri",
+      "#krahasocmimet",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Çfarë dhurate po kërkoni?",
+    "story_cta": "Krahasoni në link",
+    "stats": {
+      "products": "408 849",
+      "shops": "187"
+    },
+    "deal": null,
+    "feed_id": "18294179230289619",
+    "story_id": "17960780244324623",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
