@@ -1768,5 +1768,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-27-0130",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "jingle_bells",
+    "theme": "party_ready",
+    "headline_sq": "Përgatit tryezën e Vitit të Ri",
+    "headline_en": "Prepare your New Year's table",
+    "subline_sq": "Krahaso gota, enë dhe dekor në 186 dyqane online",
+    "search_query": "gota shampanje",
+    "caption": "Mbrëmja e madhe po afron dhe detajet bëjnë diferencën. Nga takëmet dhe gotat elegante te dekorimet festive të tryezës, gjej gjithçka që të duhet pa humbur kohë nëpër qytet. Kërko një herë dhe krahaso çmimet mes 186 dyqaneve online në Shqipëri, Kosovë e rajon për të zgjedhur ofertën më të mirë. Çmimet mund të ndryshojnë, ndaj sigurohu të porositësh direkt nga dyqani në kohë për festë. ✨\n\nNew Year's Eve dinner is just around the corner! Compare table accessories, glassware, and decorations across online shops in one simple search. Discover the best options and buy directly from your favorite store. Linku në bio: kutablej.com",
+    "hashtags": [
+      "#vitiiri",
+      "#festat",
+      "#krahasocmimet",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Tryeza festive gati me kohë",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "415 958",
+      "shops": "186"
+    },
+    "deal": null,
+    "feed_id": "17919248247563322",
+    "story_id": "18461624695193823",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
