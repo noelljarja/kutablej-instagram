@@ -1861,5 +1861,43 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-27-1930",
+    "status": "published",
+    "layout": "deal",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "deal_spotlight",
+    "headline_sq": "Punto betoni me 24% zbritje",
+    "headline_en": "Masonry drill bit at 24% off",
+    "subline_sq": "Krahasoni vegla pune dhe materiale ndërtimi në një kërkim të vetëm.",
+    "search_query": "punto betoni",
+    "caption": "Po bëni rregullimet e fundit në shtëpi para festës së ndërrimit të viteve apo kërkoni vegla pune të favorshme? Në BAUMARKET gjeni Punto Betoni pa shlica 12 x 200 mm me çmim të zbritur nga 850 Lekë në 650 Lekë (-24%).\n\nKu ta blej? ju ndihmon të krahasoni mbi 425 000 produkte nga 186 dyqane online në një vend të vetëm. Blerjen e përfundoni drejtpërdrejt te dyqani përkatës. Çmimet mund të ndryshojnë. Zbuloni ofertat në linkun në bio te kutablej.com! 🔍\n\nWrapping up year-end home improvement projects or looking for handy workshop tools? At BAUMARKET, find the Punto Betoni pa shlica 12 x 200 mm marked down from 850 Lekë to 650 Lekë (-24%).\n\nKu ta blej? brings together over 425,000 products from 186 online shops so you can compare prices effortlessly. You buy directly from the retailer. Prices may change. Explore the best deals via the link in bio at kutablej.com!",
+    "hashtags": [
+      "#vitiiri",
+      "#oferta",
+      "#zbritje",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Zbritje te veglat e punës",
+    "story_cta": "Zbulo ofertën",
+    "stats": {
+      "products": "425 870",
+      "shops": "186"
+    },
+    "deal": {
+      "name": "Punto Betoni pa shlica 12 x 200 mm",
+      "price": "650 Lekë",
+      "old_price": "850 Lekë",
+      "discount": 24,
+      "shop": "BAUMARKET",
+      "image_url": "https://baumarket.al/wp-content/uploads/2021/12/780886.jpg"
+    },
+    "feed_id": "18115068739915221",
+    "story_id": "18138907852780659",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
