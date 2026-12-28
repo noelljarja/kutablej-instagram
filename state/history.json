@@ -1899,5 +1899,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-28-0118",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "jingle_bells",
+    "theme": "last_minute",
+    "headline_sq": "Kërkoni dhuratat e fundit me lehtësi",
+    "headline_en": "Find last-minute gifts with ease",
+    "subline_sq": "Krahasoni çmimet në 186 dyqane online shqiptare përpara ndërrimit të viteve.",
+    "search_query": "ora dore",
+    "caption": "Ndërsa numërimi mbrapsht për Vitin e Ri vazhdon, gjetja e dhuratave të minutës së fundit nuk ka pse të jetë me stres. 🎁 Me një kërkim të vetëm në Ku ta blej, ju krahasoni çmimet midis 428 417 produkteve nga 186 dyqane online shqiptare. Zgjidhni dhuratën që kërkoni dhe blini direkt te dyqani. Çmimet mund të ndryshojnë.\n\nAs the New Year countdown continues, finding last-minute gifts doesn't have to be stressful. Compare prices across 428 417 products from 186 Albanian online shops in one place on Ku ta blej and buy directly from the shop. Prices can change. Explore options via the link in bio!",
+    "hashtags": [
+      "#vitiiri",
+      "#dhurata",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Dhuratat e fundit pa stres",
+    "story_cta": "Kërko në bio",
+    "stats": {
+      "products": "428 417",
+      "shops": "186"
+    },
+    "deal": null,
+    "feed_id": "18151419787605506",
+    "story_id": "17915843550317762",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
