@@ -1961,5 +1961,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-28-1330",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "diaspora_gifts",
+    "headline_sq": "Dhurata për familjen në atdhe",
+    "headline_en": "Gifts for family back home",
+    "subline_sq": "Kërkoni produkte nga 185 dyqane online në Shqipëri e Kosovë.",
+    "search_query": "parfum burrash",
+    "caption": "Nëse jeni kthyer për festat e fundvitit apo dëshironi të dërgoni një surprizë te familja në atdhe, zbulimi i dhuratave ideale është më i thjeshtë se kurrë. 🎁 Në Ku ta blej mund të kërkoni me një kërkim të vetëm mes 431 414 produkteve nga 185 dyqane online në Shqipëri dhe Kosovë. Krahasoni çmimet, gjeni zbritjet festive dhe blini direkt nga dyqani që zgjidhni. Klikoni linkun në bio në kutablej.com për të nisur kërkimin falas. Çmimet mund të ndryshojnë. -- Whether you returned home for New Year's or want to surprise loved ones in Albania and Kosovo from abroad, search over 431 414 products from 185 online shops in one place on Ku ta blej. Compare prices and buy directly from the store. Find the link in our bio to start searching for free. Prices may change.",
+    "hashtags": [
+      "#diaspora",
+      "#shqiptaret",
+      "#dhurata",
+      "#vitiiri"
+    ],
+    "story_headline_sq": "Dhurata në atdhe më lehtë",
+    "story_cta": "Kërko tani në bio",
+    "stats": {
+      "products": "431 414",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18148024852716328",
+    "story_id": "18112784828200333",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
