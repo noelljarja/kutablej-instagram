@@ -2051,5 +2051,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-29-0731",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "diaspora_gifts",
+    "headline_sq": "Surprizoni familjen nga kudo që jeni",
+    "headline_en": "Surprise your family from wherever you are",
+    "subline_sq": "Krahasoni çmimet në 185 dyqane online në Shqipëri e Kosovë me një kërkim.",
+    "search_query": "set dhuratë",
+    "caption": "Vini në atdhe për festat apo dëshironi t'i gëzoni të afërmit nga larg? 🎁 Me Ku ta blej? mund të kërkoni në 185 dyqane online në Shqipëri e Kosovë dhe të krahasoni mbi 430 718 produkte me një klikim. Gjeni dhuratën ideale me çmimin më të volitshëm dhe blini drejtpërdrejt te dyqani përkatës. Zbuloni ofertat në linkun në bio te kutablej.com!\n\nVisiting home for the holidays or surprising loved ones from abroad? ✈️ Ku ta blej? lets you search across 185 online shops in Albania and Kosovo to compare over 430,718 products in one place. Find the perfect gift at the best price and buy directly from the merchant. Check the link in bio to start searching at kutablej.com!",
+    "hashtags": [
+      "#diaspora",
+      "#vitiiri",
+      "#shqiptaret",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Surpriza festive për të dashurit",
+    "story_cta": "Kërko në kutablej.com",
+    "stats": {
+      "products": "430 718",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18145446982539967",
+    "story_id": "17947321551163962",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
