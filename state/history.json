@@ -2113,5 +2113,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-29-1930",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "last_minute",
+    "headline_sq": "Gjithçka për festën në një kërkim",
+    "headline_en": "Find last-minute holiday gifts in one search",
+    "subline_sq": "Krahasoni çmimet në 185 dyqane online shqiptare përpara ndërrimit të viteve.",
+    "search_query": "dhurata viti i ri",
+    "caption": "Vetëm 2 ditë nga Viti i Ri dhe koha po ikën? 🎁 Në vend që të kontrolloni dhjetëra faqe apo të vraponi nga një dyqan te tjetri, kërkoni lehtësisht në kutablej.com. Me mbi 434 290 produkte nga 185 dyqane online në Shqipëri, Kosovë e rajon, krahasoni çmimet dhe zbritjet në një vend. Zgjidhni dhuratën ose produktin që ju mungon dhe blini drejtpërdrejt te dyqani.\n\nKlikoni në linkun në bio për të gjetur çdo gjë që ju duhet!\n\nJust 2 days left before the New Year! 🎁 Save time by searching over 434 290 products across 185 Albanian online shops in one place. Compare prices instantly and buy directly from the seller. Check the link in bio to search now!",
+    "hashtags": [
+      "#vitiiri",
+      "#dhurata",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Blej dhuratat pa humbur kohë",
+    "story_cta": "Kliko linkun në bio",
+    "stats": {
+      "products": "434 290",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "17983572882191574",
+    "story_id": "18007890074804311",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
