@@ -2144,5 +2144,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-30-0130",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "diaspora_gifts",
+    "headline_sq": "Zgjidhni dhuratën ideale në atdhe",
+    "headline_en": "Choose the ideal gift back home",
+    "subline_sq": "Kërkoni në 185 dyqane online në Shqipëri e Kosovë me një klik",
+    "search_query": "set dhuratash",
+    "caption": "Nëse jeni kthyer për festat apo dëshironi t'i gëzoni të afërmit me një surprizë, Ku ta blej? ju ndihmon të krahasoni ofertat me lehtësi. 🎁 Kërkoni mes 435 815 produkteve nga 185 dyqane online në Shqipëri e Kosovë për të gjetur me lehtësi atë që ju nevojitet. Klikoni te linku në bio. Whether you are visiting for the holidays or surprising family from afar, Ku ta blej? helps you compare products and prices across 185 online shops in Albania and Kosovo. Find the link in bio.",
+    "hashtags": [
+      "#diaspora创业",
+      "#festat",
+      "#shqip",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Zgjidhni dhurata në atdhe",
+    "story_cta": "Kërkoni në bio",
+    "stats": {
+      "products": "435 815",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "17994381477094959",
+    "story_id": "17972944815198730",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
