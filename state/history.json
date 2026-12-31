@@ -2365,5 +2365,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2026-12-31-1930",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "gift_ideas",
+    "headline_sq": "Ide dhuratash për ata që duan librin",
+    "headline_en": "Gift ideas for book lovers",
+    "subline_sq": "Krahasoni çmimet mes 31 958 produkteve në kategorinë Libra & Zyrë.",
+    "search_query": "axhendë",
+    "caption": "Nisja e një viti të ri është momenti ideal për të dhuruar një libër frymëzues apo një axhendë të re. 📚 Në kutablej.com gjeni 31 958 produkte në kategorinë Libra & Zyrë nga dhjetëra dyqane online shqiptare. Krahasoni çmimet në një vend dhe gjeni dhuratën e duhur pa humbur kohë duke vizituar faqe pafund. Blerjen e kryeni drejtpërdrejt te dyqani përkatës. Çmimet mund të ndryshojnë.\n\nStarting a new year is the perfect moment to gift an inspiring book or a fresh planner. Explore 31 958 products in the Books & Office category on kutablej.com, compare prices across shops, and find thoughtful gifts with ease. You purchase directly from the shop. Prices can change.\n\nGjeni dhuratën perfekte te linku në bio!",
+    "hashtags": [
+      "#vitiiri",
+      "#dhurata",
+      "#krahasocmimet",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Dhurata frymëzuese për çdo lexues",
+    "story_cta": "Kërko te linku",
+    "stats": {
+      "products": "449 400",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18422526799094157",
+    "story_id": "17943583713125956",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
