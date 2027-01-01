@@ -2496,5 +2496,35 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2027-01-01-1930",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "jingle_bells",
+    "theme": "gift_ideas",
+    "headline_sq": "Dhuroni vetes kujdesin që meritoni",
+    "headline_en": "Treat yourself to what you deserve",
+    "subline_sq": "Krahasoni 38 890 produkte bukurie në dhjetëra dyqane online.",
+    "search_query": "parfum",
+    "caption": "Gëzuar Vitin e Ri 2027! Faleminderit nga zemra që jeni pjesë e komunitetit tonë dhe na besoni për çdo kërkim.\n\nNëse po mendoni si ta përkëdhelni veten këtë fillimviti apo doni t'i bëni një surprizë dikujt të dashur, kategoria Bukuri & Kujdes personal ju pret me 38 890 produkte. Kërkoni vetëm një herë në kutablej.com dhe krahasoni çmimet e ofertat mes dhjetëra dyqaneve online në Shqipëri, Kosovë e më gjerë, duke blerë drejtpërdrejt te dyqani përkatës.\n\nHappy New Year 2027! Thank you for being part of our journey. Start the year by treating yourself or finding the perfect gift across 38,890 beauty and personal care products. Compare prices in one search and buy directly from the shop. Link in bio! ✨",
+    "hashtags": [
+      "#vitiiri",
+      "#blejonline",
+      "#krahasocmimet"
+    ],
+    "story_headline_sq": "Dhurata ideale për veten",
+    "story_cta": "Eksploro në bio",
+    "stats": {
+      "products": "455 562",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18126184837968552",
+    "story_id": "18127479709737169",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
