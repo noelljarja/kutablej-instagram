@@ -2396,5 +2396,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2027-01-01-0140",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "party_ready",
+    "headline_sq": "Niseni vitin me blerjet tuaja të preferuara",
+    "headline_en": "Start the year with your favorite finds",
+    "subline_sq": "Kërkoni dhe krahasoni çmimet në 185 dyqane online shqiptare.",
+    "search_query": "ekspres kafeje",
+    "caption": "Gëzuar Vitin e Ri 2027! Ju falënderojmë që jeni pjesë e komunitetit tonë. Çfarë dëshironi t'i dhuroni vetes për ta nisur këtë vit mbarë? Në kutablej.com mund të kërkoni midis 450 506 produkteve nga 185 dyqane online në Shqipëri, Kosovë e rajon. Krahasoni çmimet lehtësisht me një kërkim të vetëm! Zbuloni me lehtësi gjithçka që ju nevojitet përmes linkut në bio. Happy New Year 2027! Thank you for being part of our community. What would you like to treat yourself to start the new year right? At kutablej.com you can search across 450 506 products from 185 online shops. Compare prices with a single search through the link in bio.",
+    "hashtags": [
+      "#vitiiri",
+      "#blejonline",
+      "#shqip",
+      "#albania"
+    ],
+    "story_headline_sq": "Niseni vitin mbarë me blerje",
+    "story_cta": "Kërko tani në bio",
+    "stats": {
+      "products": "450 506",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18033331067936168",
+    "story_id": "18392508235237347",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
