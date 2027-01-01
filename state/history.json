@@ -2465,5 +2465,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2027-01-01-1330",
+    "status": "published",
+    "layout": "search",
+    "format": "reel",
+    "music": "we_wish_you",
+    "theme": "last_minute",
+    "headline_sq": "Filloni vitin me dhuratën që doni",
+    "headline_en": "Start the year with the gift you want",
+    "subline_sq": "Kërkoni në 185 dyqane online pa vrapuar",
+    "search_query": "parfum",
+    "caption": "Gëzuar Vitin e Ri 2027! Faleminderit që jeni pjesë e rrugëtimit tonë dhe na besoni për çdo kërkim. Ndërsa nisim këtë vit të ri, çfarë produkti ose dhurate keni vendosur t'i bëni vetes? 🎁 Në vend që të humbni kohë duke kërkuar nëpër dyqane, bëni një kërkim të vetëm në kutablej.com për të gjetur dhe krahasuar çmimet mes 452 507 produkteve nga 185 dyqane online. Çmimet mund të ndryshojnë, ndaj kontrolloni gjithmonë te dyqani. Vizitoni linkun në bio për të gjetur atë që kërkoni.\n\nGëzuar Vitin e Ri 2027! Thank you for being part of our journey. As we start this new year, what gift have you decided to treat yourself to? Search once across 452 507 products from 185 online shops. Prices can change, always check at the shop. Check the link in bio to start searching.",
+    "hashtags": [
+      "#vitiiri",
+      "#dyqanonline",
+      "#krahasocmimet",
+      "#albania"
+    ],
+    "story_headline_sq": "Dhurata e re për vitin e ri",
+    "story_cta": "Kërko tani",
+    "stats": {
+      "products": "452 507",
+      "shops": "185"
+    },
+    "deal": null,
+    "feed_id": "18106509623552471",
+    "story_id": "18109614236565073",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
