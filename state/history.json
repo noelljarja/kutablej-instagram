@@ -2557,5 +2557,36 @@
     "feed_format": "reel",
     "story_format": "video",
     "errors": []
+  },
+  {
+    "run_id": "2027-01-02-0730",
+    "status": "published",
+    "layout": "dark",
+    "format": "reel",
+    "music": "deck_the_halls",
+    "theme": "holiday_question",
+    "headline_sq": "Çfarë dhurate po kërkoni këtë vit?",
+    "headline_en": "What gift are you looking for?",
+    "subline_sq": "Krahasoni çmimet në 186 dyqane online me vetëm një kërkim.",
+    "search_query": "aparat kafeje",
+    "caption": "Një vit i ri sjell dëshira të reja! Gëzuar Vitin e Ri 2027 të gjithëve – ju falënderojmë përzemërsisht për mbështetjen e vazhdueshme. ✨\n\nÇfarë dhurate po kërkoni t'i bëni vetes apo më të dashurve tuaj për fillimin e këtij viti? Na tregoni poshtë në komente!\n\nPër të gjetur ofertën më të mirë, kërkoni dhe krahasoni çmimet mes 186 dyqaneve online në kutablej.com me mbi 460 963 produkte. Blerjen e bëni direkt te dyqani përkatës. Çmimet mund të ndryshojnë. Gjeni linkun në bio!\n\nA new year brings new wishes! Happy New Year 2027 to everyone – thank you warmly for your continued support.\n\nWhat gift are you looking to treat yourself or your loved ones with this year? Let us know in the comments below!\n\nTo find the best deal, search and compare prices across 186 online shops at kutablej.com with over 460,963 products. You buy directly from the shop. Prices may change. Check the link in bio!",
+    "hashtags": [
+      "#vitiiri",
+      "#dhurata",
+      "#krahasocmimet",
+      "#blejonline"
+    ],
+    "story_headline_sq": "Çfarë po kërkoni këtë vit?",
+    "story_cta": "Kërkoni në kutablej.com",
+    "stats": {
+      "products": "460 963",
+      "shops": "186"
+    },
+    "deal": null,
+    "feed_id": "18135865603889332",
+    "story_id": "18026271179988494",
+    "feed_format": "reel",
+    "story_format": "video",
+    "errors": []
   }
 ]
